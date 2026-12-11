@@ -15,6 +15,8 @@ var _ fmt.Stringer = OCPPTransportEnumType("")
 // IsValid reports whether a value is one of the values below. Any other value
 // is not allowed by the spec. IsValid accepts SOAP, because the table of
 // section 3.72 and the JSON schemas list it.
+// [NewNetworkConnectionProfileType] checks the sentence "SOAP is currently
+// not a valid value for OCPP 2.0."
 //
 // Spec: OCPP 2.1 Edition 2, Part 2, Enumerations, section 3.72
 // OCPPTransportEnumType.
