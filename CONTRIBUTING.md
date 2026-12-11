@@ -174,6 +174,8 @@ text.
 
 - Copy the spec text exactly, with its spelling, spacing and punctuation,
   even where it looks wrong. The spec wins over our taste.
+- Leave out the marker "(2.1)" that Part 2 writes in a description that
+  OCPP 2.1 changed. It marks the change; it is not part of the text.
 - Write the spec's own quotation marks (“Raw”) as single quotes ('Raw')
   inside a quote, so the quote keeps one pair of double quotes.
 - Write a doc link (`[Name]`, `[Type.Method]`, `[errors.Is]`) at the first
