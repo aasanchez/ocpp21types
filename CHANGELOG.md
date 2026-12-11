@@ -19,6 +19,11 @@ links the pull request.
 
 ### Features
 
+- The other 108 enumerations of Part 2, Enumerations, sections 3.1 to
+  3.110, with `IsValid`, `String` and `Parse<Type>`. The values match the
+  JSON schemas of Part 3. `OCPPTransportEnumType` (3.72) keeps `SOAP`, and
+  `DERControlEnumType` (3.33) keeps `PowerMonitoringMustTrip` (errata
+  2026-09, item 2.30) ([#5](https://github.com/aasanchez/ocpp21types/pull/5)).
 - Core datatypes of Part 2, Datatypes: `AdditionalInfoType` (2.3),
   `ComponentType` (2.25), `EVSEType` (2.47, `id` > 0, `connectorId` >= 0),
   `IdTokenInfoType` (2.60, `chargingPriority` -9 to 9, each `evseId` >= 0,
