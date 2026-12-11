@@ -371,13 +371,55 @@ const (
 	nonNegativeRule = "0 <= val"
 	// minNonNegative is the smallest value of a nonNegativeType field.
 	minNonNegative = 0
+	// positiveType is an integer field type that the spec writes as
+	// "integer, 1 <= val".
+	positiveType = "integer, 1 <= val"
+	// positiveRule is the range of a positiveType field.
+	positiveRule = "1 <= val"
+	// minPositive is the smallest value of a positiveType field.
+	minPositive = 1
 )
+
+// classItems checks each item of a list field of a class. It returns the
+// errors of the validate method of each item, with "field[i]" added to the
+// front of each Field path (see inField), joined in order.
+func classItems[T validator](field string, list []T) error {
+	errs := make([]error, noLength, len(list))
+
+	for index, item := range list {
+		itemField := listItemField(field, index)
+		errs = append(errs, inField(itemField, item.validate()))
+	}
+
+	return errors.Join(errs...)
+}
+
+// maxItems checks that a list field of a class has at most limit items. It
+// returns a [*ValidationError] that wraps [ErrInvalidValue] when count is
+// larger, with the count of items as Value, for example "5 items".
+func maxItems(
+	field, ocppType, rule, section string,
+	count, limit int,
+) error {
+	if count <= limit {
+		return nil
+	}
+
+	return invalidValue(field, ocppType, itemCount(count), rule, section)
+}
+
+// listItemField returns the Field of a list item: "field[index]".
+func listItemField(field string, index int) string {
+	return field + "[" + strconv.Itoa(index) + "]"
+}
 
 // integerRange checks an optional integer field whose spec gives it a
 // range, from low to high. It returns nil when the field is absent (value
 // is nil) or holds a value in the range. Otherwise it returns a
 // [*ValidationError] that wraps [ErrInvalidValue]. ocppType is the field
 // type as the spec writes it, for example "integer, 0 <= val <= 100".
+//
+//nolint:unparam // The datatypes of later sections pass other upper bounds.
 func integerRange(
 	field, ocppType, rule, section string,
 	value *Integer,
@@ -402,7 +444,7 @@ func nonNegativeItems(field, section string, list []Integer) error {
 	errs := make([]error, noLength, len(list))
 
 	for index, item := range list {
-		itemField := field + "[" + strconv.Itoa(index) + "]"
+		itemField := listItemField(field, index)
 		errs = append(errs, integerRange(
 			itemField,
 			nonNegativeType,

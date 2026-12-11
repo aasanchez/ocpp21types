@@ -19,6 +19,18 @@ links the pull request.
 
 ### Features
 
+- Device model and provisioning datatypes of Part 2, Datatypes:
+  `AddressType` (2.5, new in 2.1), `APNType` (2.6), `ChargingStationType`
+  (2.21), `ComponentVariableType` (2.26), `GetVariableDataType` (2.55),
+  `GetVariableResultType` (2.56, `attributeValue` when `Accepted`),
+  `ModemType` (2.69), `NetworkConnectionProfileType` (2.71, optional
+  `ocppVersion`, new `identity` and `basicAuthPassword`, `securityProfile`
+  >= 0, no `SOAP`), `ReportDataType` (2.84, 1 to 4 `variableAttribute`),
+  `SetVariableDataType` (2.90, `attributeValue` up to 2500 characters),
+  `SetVariableResultType` (2.91), `VariableAttributeType` (2.116),
+  `VariableCharacteristicsType` (2.117, new `maxElements` >= 1) and
+  `VPNType` (2.121). `String()` hides passwords, PINs and keys
+  ([#7](https://github.com/aasanchez/ocpp21types/pull/7)).
 - The other 108 enumerations of Part 2, Enumerations, sections 3.1 to
   3.110, with `IsValid`, `String` and `Parse<Type>`. The values match the
   JSON schemas of Part 3. `OCPPTransportEnumType` (3.72) keeps `SOAP`, and
