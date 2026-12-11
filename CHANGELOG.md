@@ -19,6 +19,24 @@ links the pull request.
 
 ### Features
 
+- Core datatypes of Part 2, Datatypes: `AdditionalInfoType` (2.3),
+  `ComponentType` (2.25), `EVSEType` (2.47, `id` > 0, `connectorId` >= 0),
+  `IdTokenInfoType` (2.60, `chargingPriority` -9 to 9, each `evseId` >= 0,
+  the `language2` rules), `IdTokenType` (2.61, empty `idToken` for
+  `NoAuthorization`), `MessageContentType` (2.66, 7-bit printable ASCII for
+  `ASCII`), `StatusInfoType` (2.93) and `VariableType` (2.119)
+  ([#4](https://github.com/aasanchez/ocpp21types/pull/4)).
+- `CustomDataType` with `vendorId` and the custom properties as JSON text,
+  and an optional `CustomData` field on every class (Part 2, DataTransfer,
+  section 1) ([#4](https://github.com/aasanchez/ocpp21types/pull/4)).
+- Enumerations `AuthorizationStatusEnumType` (3.3) and
+  `MessageFormatEnumType` (3.60, with `QRCODE`), with `IsValid`, `String`
+  and `Parse<Type>` ([#4](https://github.com/aasanchez/ocpp21types/pull/4)).
+- Constants for the standardized string values of Part 2 - Appendices,
+  chapter 7: `IdTokenEnumStringType` (7.1),
+  `ChargingLimitSourceEnumStringType` (7.2) and `ConnectorEnumStringType`
+  (7.3). The fields that use them are `String20`; the list is not checked
+  ([#4](https://github.com/aasanchez/ocpp21types/pull/4)).
 - Primitive datatypes of Part 2, Generic, section 2.1.4: `String3` to
   `String32768` (string[0..n], valid UTF-8, at most n characters),
   `IdentifierString6` to `IdentifierString255` (identifierString[0..n], its

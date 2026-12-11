@@ -12,9 +12,9 @@ Charge Point Protocol (OCPP) 2.1** specification, Edition 2, Part 2, with
 the errata sheet 2026-09. The types teach the spec: each one carries the
 name, the rules and the section of the spec in its godoc.
 
-> **Status:** in development. The module has the primitive datatypes and no
-> release yet. The plan adds the datatypes and enumerations in small pull
-> requests; v1.0.0 is the first release.
+> **Status:** in development. The module has the primitive datatypes and the
+> core datatypes, and no release yet. The plan adds the other datatypes and
+> enumerations in small pull requests; v1.0.0 is the first release.
 
 ## Overview
 
@@ -94,6 +94,42 @@ lower, _ := types.NewIdentifierString36("04a1b2c3")
 upper.Equal(lower) // true
 ```
 
+### Datatypes
+
+Each class has one constructor that takes a `<Class>Fields` struct of
+validated values and checks the rules of its section:
+
+```go
+idToken, err := types.NewIdentifierString255("04A1B2C3")
+if err != nil {
+    return err
+}
+
+tokenType, err := types.NewString20(types.IdTokenEnumStringTypeISO14443)
+if err != nil {
+    return err
+}
+
+token, err := types.NewIdTokenType(types.IdTokenTypeFields{
+    IdToken:        idToken,
+    Type:           tokenType,
+    AdditionalInfo: nil,
+    CustomData:     nil,
+})
+```
+
+Enumerations have typed constants and a `Parse<Type>` function that
+matches the spec spelling exactly:
+
+```go
+format, err := types.ParseMessageFormatEnumType("UTF8") // MessageFormatEnumTypeUTF8
+```
+
+OCPP 2.1 turned three enumerations into strings "for more flexibility"
+(Part 2 - Appendices, chapter 7). Their fields are `String20`, and untyped
+constants hold the standardized values, for example
+`IdTokenEnumStringTypeISO14443`. Other values are allowed.
+
 ### Errors
 
 Every validation failure is a `*ValidationError`. It wraps `ErrEmptyValue`
@@ -154,8 +190,50 @@ Charging Station, so the message library checks it. The text rules of
 `integer` (no leading zeros, no plus sign) apply to the JSON text, so the
 OCPP-J library checks them.
 
-The datatypes (Part 2, Datatypes) and enumerations (Part 2, Enumerations)
-arrive in the next pull requests.
+### Datatypes (Part 2, Datatypes)
+
+| Spec type | Section | Rules checked besides the field types |
+|---|---|---|
+| `AdditionalInfoType` | 2.3 | None |
+| `ComponentType` | 2.25 | `evse`, when set, is a valid `EVSEType` |
+| `CustomDataType` | DataTransfer 1, Part 3 schema | None; custom properties are kept as JSON text |
+| `EVSEType` | 2.47 | `id` > 0; `connectorId` >= 0 |
+| `IdTokenInfoType` | 2.60 | `status` required; `chargingPriority` -9 to 9; each `evseId` >= 0; `language2` only with `language1` and different from it; nested `groupIdToken` and `personalMessage` valid |
+| `IdTokenType` | 2.61 | `idToken` empty when `type` is `NoAuthorization` (Appendices 7.1) |
+| `MessageContentType` | 2.66 | `format` required; `content` 7-bit printable ASCII when `format` is `ASCII` (3.60) |
+| `StatusInfoType` | 2.93 | None |
+| `VariableType` | 2.119 | None |
+
+Every class has an optional `CustomData` field. An empty optional list is
+the same as an absent one: the JSON schemas give every optional list at
+least one item.
+
+Not checked, because the spec describes the value but states no rule a
+type library can check: RFC 5646 language codes, the hexadecimal form of
+ISO 14443 and ISO 15693 tokens, and the content of `HTML` and `URI`
+messages. Advice such as "should" and "strongly advised" is not checked.
+
+### Enumerations (Part 2, Enumerations)
+
+| Spec type | Section |
+|---|---|
+| `AuthorizationStatusEnumType` | 3.3 |
+| `MessageFormatEnumType` | 3.60 |
+
+### Standardized string values (Part 2 - Appendices, chapter 7)
+
+| Spec name | Section | Go constants |
+|---|---|---|
+| `IdTokenEnumStringType` | 7.1 | `IdTokenEnumStringType<Value>`, 11 values |
+| `ChargingLimitSourceEnumStringType` | 7.2 | `ChargingLimitSourceEnumStringType<Value>`, 4 values |
+| `ConnectorEnumStringType` | 7.3 | `ConnectorEnumStringType<Value>`, 33 values |
+
+The fields that use them are `string[0..20]`. The package does not check
+that a value is in the list: the spec allows other values. The constants
+drop the `-` of a value from the Go name, for example
+`ConnectorEnumStringTypeCGBTDC` is `cGBT-DC`.
+
+The other datatypes and enumerations arrive in the next pull requests.
 
 ## Development
 

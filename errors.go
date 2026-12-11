@@ -2,6 +2,7 @@ package ocpp21types
 
 import (
 	"errors"
+	"math"
 	"strconv"
 	"strings"
 )
@@ -85,8 +86,9 @@ type ValidationError struct {
 	// Section is the section of OCPP 2.1 Edition 2, Part 2, that states
 	// the rule. Part 2 numbers its sections again in each of its parts, so
 	// Section starts with the name of the part: "Generic 2.1.4" (Primitive
-	// Datatypes), "Generic 3.1" (Time Format Requirements), "Datatypes 2.N"
-	// or "Enumerations 3.N". Section is empty when no section states the
+	// Datatypes), "Generic 3.1" (Time Format Requirements), "Datatypes
+	// 2.N", "Enumerations 3.N" or "Appendices 7.N" (Part 2 - Appendices,
+	// chapter 7). Section is empty when no section states the
 	// rule: a package limit, such as a leap second, which time.Time cannot
 	// hold, or the decimal notation of [NewDecimal].
 	//
@@ -203,6 +205,12 @@ func byteCount(n int) string {
 	return countOf(n, "byte")
 }
 
+// itemCount returns n as "1 item" or "N items", for the String method of a
+// class with a list.
+func itemCount(n int) string {
+	return countOf(n, "item")
+}
+
 // countOf returns n followed by noun, with an "s" unless n is 1.
 func countOf(count int, noun string) string {
 	const singular = 1
@@ -266,6 +274,26 @@ func walkEachValidationError(errs []error, visit func(*ValidationError)) {
 	}
 }
 
+// inField adds field to the front of the Field path of every
+// [*ValidationError] in err, and returns err. A constructor uses it when a
+// field of its class fails, so that the error names the full path, for
+// example "groupIdToken.idToken" or "additionalInfo[0].type". It returns nil
+// if err is nil.
+func inField(field string, err error) error {
+	walkValidationErrors(err, func(validationErr *ValidationError) {
+		switch {
+		case validationErr.Field == "":
+			validationErr.Field = field
+		case strings.HasPrefix(validationErr.Field, "["):
+			validationErr.Field = field + validationErr.Field
+		default:
+			validationErr.Field = field + "." + validationErr.Field
+		}
+	})
+
+	return err
+}
+
 // invalidValue returns a [*ValidationError] that wraps [ErrInvalidValue].
 // field is empty for a primitive; a class passes the name of its field.
 func invalidValue(
@@ -291,4 +319,100 @@ func emptyValue(field, ocppType, rule, section string) *ValidationError {
 		Section: section,
 		Err:     ErrEmptyValue,
 	}
+}
+
+// emptyEnum returns a [*ValidationError] that wraps [ErrEmptyValue] for an
+// empty value of the enumeration ocppType, defined in the given spec
+// section. The empty string is not a value of any enumeration.
+func emptyEnum(field, ocppType, section string) *ValidationError {
+	return emptyValue(
+		field,
+		ocppType,
+		"the empty string is not a value of the "+ocppType+" enumeration",
+		section,
+	)
+}
+
+// enumRule returns the rule that a value of the enumeration ocppType
+// breaks when it is not one of the values of ocppType.
+func enumRule(ocppType string) string {
+	return "not a value of the " + ocppType + " enumeration"
+}
+
+// invalidEnum returns a [*ValidationError] for a value that is not one of the
+// values of the enumeration ocppType, defined in the given spec section.
+func invalidEnum(field, ocppType, value, section string) *ValidationError {
+	return invalidValue(field, ocppType, value, enumRule(ocppType), section)
+}
+
+// validator is a class with a rule that its zero value can break. Its
+// validate method returns nil for every value from its constructor.
+type validator interface {
+	validate() error
+}
+
+// optionalClass checks an optional class field of a class. It returns nil
+// when the field is absent (value is nil). Otherwise it returns the errors
+// of the validate method of the field, with field added to the front of
+// each Field path (see inField).
+func optionalClass[T validator](field string, value *T) error {
+	if value == nil {
+		return nil
+	}
+
+	return inField(field, (*value).validate())
+}
+
+const (
+	// nonNegativeType is an integer field type that the spec writes as
+	// "integer, 0 <= val".
+	nonNegativeType = "integer, 0 <= val"
+	// nonNegativeRule is the range of a nonNegativeType field.
+	nonNegativeRule = "0 <= val"
+	// minNonNegative is the smallest value of a nonNegativeType field.
+	minNonNegative = 0
+)
+
+// integerRange checks an optional integer field whose spec gives it a
+// range, from low to high. It returns nil when the field is absent (value
+// is nil) or holds a value in the range. Otherwise it returns a
+// [*ValidationError] that wraps [ErrInvalidValue]. ocppType is the field
+// type as the spec writes it, for example "integer, 0 <= val <= 100".
+func integerRange(
+	field, ocppType, rule, section string,
+	value *Integer,
+	low, high int32,
+) error {
+	if value == nil {
+		return nil
+	}
+
+	number := value.Value()
+	if number >= low && number <= high {
+		return nil
+	}
+
+	return invalidValue(field, ocppType, value.String(), rule, section)
+}
+
+// nonNegativeItems checks each item of a list field of type "integer, 0 <=
+// val". It returns, joined in order, a [*ValidationError] that wraps
+// [ErrInvalidValue] for each item below 0, with "field[i]" as its Field.
+func nonNegativeItems(field, section string, list []Integer) error {
+	errs := make([]error, noLength, len(list))
+
+	for index, item := range list {
+		itemField := field + "[" + strconv.Itoa(index) + "]"
+		errs = append(errs, integerRange(
+			itemField,
+			nonNegativeType,
+			nonNegativeRule,
+			section,
+			&item,
+			minNonNegative,
+			math.MaxInt32,
+		))
+	}
+
+	return errors.Join(errs...)
 }

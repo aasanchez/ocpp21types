@@ -3,8 +3,9 @@
 // the errata sheet 2026-09, and the validation rules that the spec states
 // for them.
 //
-// The package is in development. It holds the primitive datatypes and the
-// errors; the datatypes and the enumerations arrive in the next pull
+// The package is in development. It holds the primitive datatypes, the
+// errors and the core datatypes (identifiers, components, variables and
+// status). The other datatypes and enumerations arrive in the next pull
 // requests.
 //
 // # Scope
@@ -35,6 +36,40 @@
 //
 // The length of a string[0..n] and an identifierString[0..n] starts at 0,
 // so an empty value is valid.
+//
+// # Datatypes and enumerations
+//
+// Each class of Part 2, Datatypes, is a struct type with the spec name, for
+// example [IdTokenType]. It is built by one constructor that takes a
+// <Class>Fields struct of validated values, for example [NewIdTokenType]
+// and [IdTokenTypeFields], and checks the rules of its section. A class has
+// one accessor per field, which returns a copy. A constructor that checks
+// no rule cannot fail and returns no error.
+//
+// Each enumeration of Part 2, Enumerations, is a string type with typed
+// constants, an IsValid method, a String method and a Parse<Type> function,
+// for example [MessageFormatEnumType], [MessageFormatEnumTypeUTF8] and
+// [ParseMessageFormatEnumType]. Parse<Type> matches the spec spelling
+// exactly.
+//
+// OCPP 2.1 turned three enumerations into strings "for more flexibility"
+// (Part 2 - Appendices, chapter 7): IdTokenEnumStringType,
+// ChargingLimitSourceEnumStringType and ConnectorEnumStringType. Their
+// fields are a [String20], and untyped constants hold the standardized
+// values, for example [IdTokenEnumStringTypeISO14443]. Other values are
+// allowed, so the package does not check the list.
+//
+// The zero value of a class with a required enumeration, such as
+// MessageContentType{}, or with a stricter rule, such as EVSEType{} (id >
+// 0), is not valid. A constructor that takes such a class as a field
+// rejects its zero value, and the error names the path of the field, for
+// example "personalMessage.format".
+//
+// # Custom data
+//
+// Every class has an optional CustomData field of type [CustomDataType].
+// It holds a vendorId and the other custom properties as JSON text, which
+// the package keeps but does not read.
 //
 // # Errors
 //
