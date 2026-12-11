@@ -45,18 +45,18 @@ const (
 	// of 900 will trigger event notices at 0, 15, 30 and 45 minutes after the
 	// hour, every hour."
 	MonitorEnumTypePeriodicClockAligned MonitorEnumType = "PeriodicClockAligned"
-	// MonitorEnumTypeTargetDelta is "TargetDelta": "Triggers an event notice
-	// when the actual value differs from the target value more than plus or
-	// minus value since the time that this monitor was set or since the last
-	// time this event notice was sent, whichever was last. Behavior of this
-	// type of monitor for a variable that is not numeric, is not defined.
-	// Example: when target = 100, value = 10, then an event is triggered when
-	// actual < 90 or actual > 110."
+	// MonitorEnumTypeTargetDelta is "TargetDelta": "(2.1) Triggers an event
+	// notice when the actual value differs from the target value more than
+	// plus or minus value since the time that this monitor was set or since
+	// the last time this event notice was sent, whichever was last. Behavior
+	// of this type of monitor for a variable that is not numeric, is not
+	// defined. Example: when target = 100, value = 10, then an event is
+	// triggered when actual < 90 or actual > 110."
 	MonitorEnumTypeTargetDelta MonitorEnumType = "TargetDelta"
-	// MonitorEnumTypeTargetDeltaRelative is "TargetDeltaRelative": "Triggers
-	// an event notice when the actual value differs from the target value more
-	// than plus or minus (value * target value) since the time that this
-	// monitor was set or since the last time this event notice was sent,
+	// MonitorEnumTypeTargetDeltaRelative is "TargetDeltaRelative": "(2.1)
+	// Triggers an event notice when the actual value differs from the target
+	// value more than plus or minus (value * target value) since the time that
+	// this monitor was set or since the last time this event notice was sent,
 	// whichever was last. Behavior of this type of monitor for a variable that
 	// is not numeric, is not defined. Example: when target = 100, value = 0.1,
 	// then an event is triggered when actual < 90 or actual > 110."

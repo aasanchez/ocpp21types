@@ -25,8 +25,8 @@ const (
 	// Charging Station to request that the Charging Station uploads the
 	// security log."
 	LogEnumTypeSecurityLog LogEnumType = "SecurityLog"
-	// LogEnumTypeDataCollectorLog is "DataCollectorLog": "The log of sampled
-	// measurements from the DataCollector component."
+	// LogEnumTypeDataCollectorLog is "DataCollectorLog": "(2.1) The log of
+	// sampled measurements from the DataCollector component."
 	LogEnumTypeDataCollectorLog LogEnumType = "DataCollectorLog"
 )
 

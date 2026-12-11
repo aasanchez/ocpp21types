@@ -25,8 +25,8 @@ const (
 	// ResetEnumTypeOnIdle is "OnIdle": "Delay reset until no more transactions
 	// are active."
 	ResetEnumTypeOnIdle ResetEnumType = "OnIdle"
-	// ResetEnumTypeImmediateAndResume is "ImmediateAndResume": "Immediate
-	// reset and resume transaction(s) afterwards"
+	// ResetEnumTypeImmediateAndResume is "ImmediateAndResume": "(2.1)
+	// Immediate reset and resume transaction(s) afterwards"
 	ResetEnumTypeImmediateAndResume ResetEnumType = "ImmediateAndResume"
 )
 

@@ -25,11 +25,11 @@ const (
 // [NewIdTokenType] checks them.
 type IdTokenTypeFields struct {
 	// IdToken is idToken, identifierString[0..255], 1..1. Spec: "Required.
-	// IdToken is case insensitive. Might hold the hidden id of an RFID tag,
-	// but can for example also contain a UUID."
+	// (2.1) IdToken is case insensitive. Might hold the hidden id of an RFID
+	// tag, but can for example also contain a UUID."
 	IdToken IdentifierString255
-	// Type is type, string[0..20], 1..1. Spec: "Required. Enumeration of
-	// possible idToken types. Values defined in Appendix as
+	// Type is type, string[0..20], 1..1. Spec: "Required. (2.1) Enumeration
+	// of possible idToken types. Values defined in Appendix as
 	// IdTokenEnumStringType." The IdTokenEnumStringType constants, such as
 	// [IdTokenEnumStringTypeISO14443], hold those values. Other values are
 	// allowed.

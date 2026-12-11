@@ -6,8 +6,8 @@ import "fmt"
 var _ fmt.Stringer = OperationModeEnumType("")
 
 // OperationModeEnumType is the OCPP 2.1 enumeration OperationModeEnumType:
-// "Operation mode for (bi-)directional charging during a charging schedule
-// period."
+// "(2.1) Operation mode for (bi-)directional charging during a charging
+// schedule period."
 //
 // Part 2 says that OperationModeEnumType is used by:
 // Common:ChargingSchedulePeriodType, Common:TransactionType.

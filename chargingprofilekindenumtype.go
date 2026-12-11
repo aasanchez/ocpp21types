@@ -36,9 +36,9 @@ const (
 	// schedule periods remain relative to the PowerPathClosed moment. No value
 	// for startSchedule must be supplied."
 	ChargingProfileKindEnumTypeRelative ChargingProfileKindEnumType = "Relative"
-	// ChargingProfileKindEnumTypeDynamic is "Dynamic": "The schedule consists
-	// of only one charging schedule period, which is updated dynamically by
-	// CSMS."
+	// ChargingProfileKindEnumTypeDynamic is "Dynamic": "(2.1) The schedule
+	// consists of only one charging schedule period, which is updated
+	// dynamically by CSMS."
 	ChargingProfileKindEnumTypeDynamic ChargingProfileKindEnumType = "Dynamic"
 )
 

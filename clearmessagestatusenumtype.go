@@ -28,8 +28,8 @@ const (
 	// ClearMessageStatusEnumTypeUnknown is "Unknown": "Given message (based on
 	// the id) not known."
 	ClearMessageStatusEnumTypeUnknown ClearMessageStatusEnumType = "Unknown"
-	// ClearMessageStatusEnumTypeRejected is "Rejected": "Request could not be
-	// executed."
+	// ClearMessageStatusEnumTypeRejected is "Rejected": "(2.1) Request could
+	// not be executed."
 	ClearMessageStatusEnumTypeRejected ClearMessageStatusEnumType = "Rejected"
 )
 

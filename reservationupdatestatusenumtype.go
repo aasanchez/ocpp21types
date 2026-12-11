@@ -27,8 +27,8 @@ const (
 	// ReservationUpdateStatusEnumTypeRemoved is "Removed": "The reservation is
 	// removed."
 	ReservationUpdateStatusEnumTypeRemoved ReservationUpdateStatusEnumType = "Removed"
-	// ReservationUpdateStatusEnumTypeNoTransaction is "NoTransaction": "The
-	// reservation was used, but no transaction was started."
+	// ReservationUpdateStatusEnumTypeNoTransaction is "NoTransaction": "(2.1)
+	// The reservation was used, but no transaction was started."
 	ReservationUpdateStatusEnumTypeNoTransaction ReservationUpdateStatusEnumType = "NoTransaction"
 )
 

@@ -6,7 +6,7 @@ import "fmt"
 var _ fmt.Stringer = PreconditioningStatusEnumType("")
 
 // PreconditioningStatusEnumType is the OCPP 2.1 enumeration
-// PreconditioningStatusEnumType: "Preconditioning status of the battery"
+// PreconditioningStatusEnumType: "(2.1) Preconditioning status of the battery"
 //
 // Part 2 says that PreconditioningStatusEnumType is used by:
 // transactionEvent:TransactionEventRequest.

@@ -40,7 +40,7 @@ const (
 	// CSMS and Charging Station certificate."
 	InstallCertificateUseEnumTypeCSMSRootCertificate InstallCertificateUseEnumType = "CSMSRootCertificate"
 	// InstallCertificateUseEnumTypeOEMRootCertificate is "OEMRootCertificate":
-	// "OEM root certificate for 2-way TLS with EV."
+	// "(2.1) OEM root certificate for 2-way TLS with EV."
 	InstallCertificateUseEnumTypeOEMRootCertificate InstallCertificateUseEnumType = "OEMRootCertificate"
 )
 

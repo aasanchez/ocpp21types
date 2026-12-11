@@ -61,6 +61,9 @@ links the pull request.
 
 ### Documentation
 
+- Godoc quotes keep the "(2.1)" marker that Part 2 writes in a description
+  that OCPP 2.1 added or changed
+  ([#6](https://github.com/aasanchez/ocpp21types/pull/6)).
 - README, AGENTS.md, CONTRIBUTING.md, CLA.md, CODE_OF_CONDUCT.md, this
   changelog and the package overview in doc.go
   ([#2](https://github.com/aasanchez/ocpp21types/pull/2)).

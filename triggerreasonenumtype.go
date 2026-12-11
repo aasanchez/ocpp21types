@@ -38,8 +38,8 @@ const (
 	// TriggerReasonEnumTypeChargingStateChanged is "ChargingStateChanged":
 	// "Charging State changed."
 	TriggerReasonEnumTypeChargingStateChanged TriggerReasonEnumType = "ChargingStateChanged"
-	// TriggerReasonEnumTypeCostLimitReached is "CostLimitReached": "Maximum
-	// cost has been reached, as defined by transactionLimit.maxCost."
+	// TriggerReasonEnumTypeCostLimitReached is "CostLimitReached": "(2.1)
+	// Maximum cost has been reached, as defined by transactionLimit.maxCost."
 	TriggerReasonEnumTypeCostLimitReached TriggerReasonEnumType = "CostLimitReached"
 	// TriggerReasonEnumTypeDeauthorized is "Deauthorized": "The transaction
 	// was stopped because of the authorization status in the response to a
@@ -61,7 +61,7 @@ const (
 	// TriggerReasonEnumTypeEVDetected is "EVDetected": "EV detected. For
 	// example: When an arriving EV triggers a parking bay detector."
 	TriggerReasonEnumTypeEVDetected TriggerReasonEnumType = "EVDetected"
-	// TriggerReasonEnumTypeLimitSet is "LimitSet": "Limit of
+	// TriggerReasonEnumTypeLimitSet is "LimitSet": "(2.1) Limit of
 	// cost/time/energy/SoC for transaction has set or changed."
 	TriggerReasonEnumTypeLimitSet TriggerReasonEnumType = "LimitSet"
 	// TriggerReasonEnumTypeMeterValueClock is "MeterValueClock": "Needed to
@@ -71,8 +71,8 @@ const (
 	// to send a periodic meter value"
 	TriggerReasonEnumTypeMeterValuePeriodic TriggerReasonEnumType = "MeterValuePeriodic"
 	// TriggerReasonEnumTypeOperationModeChanged is "OperationModeChanged":
-	// "V2X operation mode has changed (at start of a new charging schedule
-	// period)."
+	// "(2.1) V2X operation mode has changed (at start of a new charging
+	// schedule period)."
 	TriggerReasonEnumTypeOperationModeChanged TriggerReasonEnumType = "OperationModeChanged"
 	// TriggerReasonEnumTypeRemoteStart is "RemoteStart": "A
 	// RequestStartTransactionRequest has been sent."
@@ -83,34 +83,36 @@ const (
 	// TriggerReasonEnumTypeResetCommand is "ResetCommand": "CSMS sent a Reset
 	// Charging Station command."
 	TriggerReasonEnumTypeResetCommand TriggerReasonEnumType = "ResetCommand"
-	// TriggerReasonEnumTypeRunningCost is "RunningCost": "Trigger used when
-	// TransactionEvent is sent (only) to report a running cost update."
+	// TriggerReasonEnumTypeRunningCost is "RunningCost": "(2.1) Trigger used
+	// when TransactionEvent is sent (only) to report a running cost update."
 	TriggerReasonEnumTypeRunningCost TriggerReasonEnumType = "RunningCost"
 	// TriggerReasonEnumTypeSignedDataReceived is "SignedDataReceived": "Signed
 	// data is received from the energy meter."
 	TriggerReasonEnumTypeSignedDataReceived TriggerReasonEnumType = "SignedDataReceived"
-	// TriggerReasonEnumTypeSoCLimitReached is "SoCLimitReached": "State of
-	// charge limit has been reached, as defined by transactionLimit.maxSoC."
+	// TriggerReasonEnumTypeSoCLimitReached is "SoCLimitReached": "(2.1) State
+	// of charge limit has been reached, as defined by
+	// transactionLimit.maxSoC."
 	TriggerReasonEnumTypeSoCLimitReached TriggerReasonEnumType = "SoCLimitReached"
 	// TriggerReasonEnumTypeStopAuthorized is "StopAuthorized": "An EV Driver
 	// has been authorized to stop charging. For example: By swiping an RFID
 	// card."
 	TriggerReasonEnumTypeStopAuthorized TriggerReasonEnumType = "StopAuthorized"
-	// TriggerReasonEnumTypeTariffChanged is "TariffChanged": "Tariff for
+	// TriggerReasonEnumTypeTariffChanged is "TariffChanged": "(2.1) Tariff for
 	// transaction has changed."
 	TriggerReasonEnumTypeTariffChanged TriggerReasonEnumType = "TariffChanged"
-	// TriggerReasonEnumTypeTariffNotAccepted is "TariffNotAccepted": "Trigger
-	// to notify that EV Driver has not accepted the tariff for transaction.
-	// idToken becomes deauthorized."
+	// TriggerReasonEnumTypeTariffNotAccepted is "TariffNotAccepted": "(2.1)
+	// Trigger to notify that EV Driver has not accepted the tariff for
+	// transaction. idToken becomes deauthorized."
 	TriggerReasonEnumTypeTariffNotAccepted TriggerReasonEnumType = "TariffNotAccepted"
-	// TriggerReasonEnumTypeTimeLimitReached is "TimeLimitReached": "Maximum
-	// time of charging reached, as defined by transactionLimit.maxTime."
+	// TriggerReasonEnumTypeTimeLimitReached is "TimeLimitReached": "(2.1)
+	// Maximum time of charging reached, as defined by
+	// transactionLimit.maxTime."
 	TriggerReasonEnumTypeTimeLimitReached TriggerReasonEnumType = "TimeLimitReached"
 	// TriggerReasonEnumTypeTrigger is "Trigger": "Requested by the CSMS via a
 	// TriggerMessageRequest."
 	TriggerReasonEnumTypeTrigger TriggerReasonEnumType = "Trigger"
-	// TriggerReasonEnumTypeTxResumed is "TxResumed": "Transaction has resumed
-	// after reset or power outage."
+	// TriggerReasonEnumTypeTxResumed is "TxResumed": "(2.1) Transaction has
+	// resumed after reset or power outage."
 	TriggerReasonEnumTypeTxResumed TriggerReasonEnumType = "TxResumed"
 	// TriggerReasonEnumTypeUnlockCommand is "UnlockCommand": "CSMS sent an
 	// Unlock Connector command."

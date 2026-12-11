@@ -6,7 +6,7 @@ import "fmt"
 var _ fmt.Stringer = NotifyAllowedEnergyTransferStatusEnumType("")
 
 // NotifyAllowedEnergyTransferStatusEnumType is the OCPP 2.1 enumeration
-// NotifyAllowedEnergyTransferStatusEnumType: "Status result of a
+// NotifyAllowedEnergyTransferStatusEnumType: "(2.1) Status result of a
 // NotifyAllowedEnergyTransferRequest"
 //
 // Part 2 says that NotifyAllowedEnergyTransferStatusEnumType is used by:

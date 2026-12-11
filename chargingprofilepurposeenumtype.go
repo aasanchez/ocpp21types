@@ -48,13 +48,13 @@ const (
 	// this purpose SHALL cease to be valid when the transaction terminates."
 	ChargingProfilePurposeEnumTypeTxProfile ChargingProfilePurposeEnumType = "TxProfile"
 	// ChargingProfilePurposeEnumTypePriorityCharging is "PriorityCharging":
-	// "This profile is used in place of a Tx(Default)Profile, when priority
-	// charging is requested, either locally on Charging Station or via a
-	// request from CSMS."
+	// "(2.1) This profile is used in place of a Tx(Default)Profile, when
+	// priority charging is requested, either locally on Charging Station or
+	// via a request from CSMS."
 	ChargingProfilePurposeEnumTypePriorityCharging ChargingProfilePurposeEnumType = "PriorityCharging"
 	// ChargingProfilePurposeEnumTypeLocalGeneration is "LocalGeneration":
-	// "This profile adds capacity from local generation. Its capacity is added
-	// on top of other charging profiles."
+	// "(2.1) This profile adds capacity from local generation. Its capacity is
+	// added on top of other charging profiles."
 	ChargingProfilePurposeEnumTypeLocalGeneration ChargingProfilePurposeEnumType = "LocalGeneration"
 )
 

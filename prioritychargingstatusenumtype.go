@@ -6,7 +6,8 @@ import "fmt"
 var _ fmt.Stringer = PriorityChargingStatusEnumType("")
 
 // PriorityChargingStatusEnumType is the OCPP 2.1 enumeration
-// PriorityChargingStatusEnumType: "Status of a UsePriorityChargingRequest"
+// PriorityChargingStatusEnumType: "(2.1) Status of a
+// UsePriorityChargingRequest"
 //
 // Part 2 says that PriorityChargingStatusEnumType is used by:
 // usePriorityCharging:UsePriorityChargingResponse.

@@ -39,10 +39,10 @@ type MessageContentTypeFields struct {
 	// language identifier. Contains a language code as defined in
 	// [RFC5646]." Set it to nil to leave the field absent.
 	Language *String8
-	// Content is content, string[0..1024], 1..1. Spec: "Required. Required.
-	// Message contents. Maximum length supported by Charging Station is given
-	// in OCPPCommCtrlr.FieldLength["MessageContentType.content"]. Maximum
-	// length defaults to 1024."
+	// Content is content, string[0..1024], 1..1. Spec: "Required. (2.1)
+	// Required. Message contents. Maximum length supported by Charging Station
+	// is given in OCPPCommCtrlr.FieldLength["MessageContentType.content"].
+	// Maximum length defaults to 1024."
 	Content String1024
 	// CustomData is customData, [CustomDataType], 0..1. Set it to nil to
 	// leave the field absent.

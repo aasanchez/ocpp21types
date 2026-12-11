@@ -10,7 +10,8 @@ var _ fmt.Stringer = (*AdditionalInfoType)(nil)
 // constructor; [NewAdditionalInfoType] copies them.
 type AdditionalInfoTypeFields struct {
 	// AdditionalIdToken is additionalIdToken, identifierString[0..255],
-	// 1..1. Spec: "Required. This field specifies the additional IdToken."
+	// 1..1. Spec: "Required. (2.1) This field specifies the additional
+	// IdToken."
 	AdditionalIdToken IdentifierString255
 	// Type is type, string[0..50], 1..1. Spec: "Required. additionalInfo
 	// can be used to send extra information to CSMS in addition to the

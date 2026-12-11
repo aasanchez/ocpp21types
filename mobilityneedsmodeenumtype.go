@@ -6,8 +6,8 @@ import "fmt"
 var _ fmt.Stringer = MobilityNeedsModeEnumType("")
 
 // MobilityNeedsModeEnumType is the OCPP 2.1 enumeration
-// MobilityNeedsModeEnumType: "ISO 15118-20 service parameter for mobility
-// needs mode."
+// MobilityNeedsModeEnumType: "(2.1) ISO 15118-20 service parameter for
+// mobility needs mode."
 //
 // Part 2 says that MobilityNeedsModeEnumType is used by:
 // Common:ChargingNeedsType.

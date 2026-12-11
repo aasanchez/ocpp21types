@@ -31,8 +31,8 @@ const (
 	// certificate should be derived from the V2G root."
 	CertificateSigningUseEnumTypeV2GCertificate CertificateSigningUseEnumType = "V2GCertificate"
 	// CertificateSigningUseEnumTypeV2G20Certificate is "V2G20Certificate":
-	// "Use for certificate for ISO 15118-20 connections. This means that the
-	// certificate should be derived from the V2G root."
+	// "(2.1) Use for certificate for ISO 15118-20 connections. This means that
+	// the certificate should be derived from the V2G root."
 	CertificateSigningUseEnumTypeV2G20Certificate CertificateSigningUseEnumType = "V2G20Certificate"
 )
 
