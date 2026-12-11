@@ -6,7 +6,7 @@ import "fmt"
 var _ fmt.Stringer = BatterySwapEventEnumType("")
 
 // BatterySwapEventEnumType is the OCPP 2.1 enumeration
-// BatterySwapEventEnumType: "Battery in/out event at a swap station."
+// BatterySwapEventEnumType: "(2.1) Battery in/out event at a swap station."
 //
 // Part 2 says that BatterySwapEventEnumType is used by:
 // batterySwap:BatterySwapRequest.

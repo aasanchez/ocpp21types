@@ -35,8 +35,8 @@ const (
 	// OCPPVersionEnumTypeOCPP201 is "OCPP201": "OCPP version 2.0.1, websocket
 	// subprotocol: ocpp2.0.1"
 	OCPPVersionEnumTypeOCPP201 OCPPVersionEnumType = "OCPP201"
-	// OCPPVersionEnumTypeOCPP21 is "OCPP21": "OCPP version 2.1, websocket
-	// subprotocol: ocpp2.1"
+	// OCPPVersionEnumTypeOCPP21 is "OCPP21": "(2.1) OCPP version 2.1,
+	// websocket subprotocol: ocpp2.1"
 	OCPPVersionEnumTypeOCPP21 OCPPVersionEnumType = "OCPP21"
 )
 

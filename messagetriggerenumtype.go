@@ -43,7 +43,7 @@ const (
 	// trigger a SignCertificate with typeOfCertificate: V2GCertificate"
 	MessageTriggerEnumTypeSignV2GCertificate MessageTriggerEnumType = "SignV2GCertificate"
 	// MessageTriggerEnumTypeSignV2G20Certificate is "SignV2G20Certificate":
-	// "Same as SignV2GCertificate, but this triggers Charging Station
+	// "(2.1) Same as SignV2GCertificate, but this triggers Charging Station
 	// explicitly to only sign V2G certificate for ISO 15118-20."
 	MessageTriggerEnumTypeSignV2G20Certificate MessageTriggerEnumType = "SignV2G20Certificate"
 	// MessageTriggerEnumTypeStatusNotification is "StatusNotification": "To
@@ -60,8 +60,8 @@ const (
 	// "PublishFirmwareStatusNotification": "To trigger
 	// PublishFirmwareStatusNotification."
 	MessageTriggerEnumTypePublishFirmwareStatusNotification MessageTriggerEnumType = "PublishFirmwareStatusNotification"
-	// MessageTriggerEnumTypeCustomTrigger is "CustomTrigger": "To trigger the
-	// message referred to in customTrigger field."
+	// MessageTriggerEnumTypeCustomTrigger is "CustomTrigger": "(2.1) To
+	// trigger the message referred to in customTrigger field."
 	MessageTriggerEnumTypeCustomTrigger MessageTriggerEnumType = "CustomTrigger"
 )
 

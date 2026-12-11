@@ -33,27 +33,27 @@ const (
 	EnergyTransferModeEnumTypeACthreephase EnergyTransferModeEnumType = "AC_three_phase"
 	// EnergyTransferModeEnumTypeDC is "DC": "DC charging."
 	EnergyTransferModeEnumTypeDC EnergyTransferModeEnumType = "DC"
-	// EnergyTransferModeEnumTypeACBPT is "AC_BPT": "AC bidirectional (no DER
-	// control), ISO 15118-20"
+	// EnergyTransferModeEnumTypeACBPT is "AC_BPT": "(2.1) AC bidirectional (no
+	// DER control), ISO 15118-20"
 	EnergyTransferModeEnumTypeACBPT EnergyTransferModeEnumType = "AC_BPT"
-	// EnergyTransferModeEnumTypeACBPTDER is "AC_BPT_DER": "AC bidirectional
-	// with DER control, ISO 15118-20 (amendment to -20)"
+	// EnergyTransferModeEnumTypeACBPTDER is "AC_BPT_DER": "(2.1) AC
+	// bidirectional with DER control, ISO 15118-20 (amendment to -20)"
 	EnergyTransferModeEnumTypeACBPTDER EnergyTransferModeEnumType = "AC_BPT_DER"
-	// EnergyTransferModeEnumTypeACDER is "AC_DER": "AC charging-only with DER
-	// control, ISO 15118-20 (amendment to -20) Note: at time of writing (July
-	// 2024) not yet defined for ISO 15118-20."
+	// EnergyTransferModeEnumTypeACDER is "AC_DER": "(2.1) AC charging-only
+	// with DER control, ISO 15118-20 (amendment to -20) Note: at time of
+	// writing (July 2024) not yet defined for ISO 15118-20."
 	EnergyTransferModeEnumTypeACDER EnergyTransferModeEnumType = "AC_DER"
-	// EnergyTransferModeEnumTypeDCBPT is "DC_BPT": "DC bidirectional power
-	// transfer, ISO 15118-20"
+	// EnergyTransferModeEnumTypeDCBPT is "DC_BPT": "(2.1) DC bidirectional
+	// power transfer, ISO 15118-20"
 	EnergyTransferModeEnumTypeDCBPT EnergyTransferModeEnumType = "DC_BPT"
-	// EnergyTransferModeEnumTypeDCACDP is "DC_ACDP": "DC via ACDP connector
-	// (pantograph), ISO 15118-20"
+	// EnergyTransferModeEnumTypeDCACDP is "DC_ACDP": "(2.1) DC via ACDP
+	// connector (pantograph), ISO 15118-20"
 	EnergyTransferModeEnumTypeDCACDP EnergyTransferModeEnumType = "DC_ACDP"
-	// EnergyTransferModeEnumTypeDCACDPBPT is "DC_ACDP_BPT": "DC bidirectional
-	// via ACDP connector (pantograph), ISO 15118-20"
+	// EnergyTransferModeEnumTypeDCACDPBPT is "DC_ACDP_BPT": "(2.1) DC
+	// bidirectional via ACDP connector (pantograph), ISO 15118-20"
 	EnergyTransferModeEnumTypeDCACDPBPT EnergyTransferModeEnumType = "DC_ACDP_BPT"
-	// EnergyTransferModeEnumTypeWPT is "WPT": "Wireless power transfer, ISO
-	// 15118-20"
+	// EnergyTransferModeEnumTypeWPT is "WPT": "(2.1) Wireless power transfer,
+	// ISO 15118-20"
 	EnergyTransferModeEnumTypeWPT EnergyTransferModeEnumType = "WPT"
 )
 

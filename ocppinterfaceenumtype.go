@@ -41,7 +41,7 @@ const (
 	// OCPPInterfaceEnumTypeWireless3 is "Wireless3": "Use wireless connection
 	// 3"
 	OCPPInterfaceEnumTypeWireless3 OCPPInterfaceEnumType = "Wireless3"
-	// OCPPInterfaceEnumTypeAny is "Any": "Use any interface."
+	// OCPPInterfaceEnumTypeAny is "Any": "(2.1) Use any interface."
 	OCPPInterfaceEnumTypeAny OCPPInterfaceEnumType = "Any"
 )
 

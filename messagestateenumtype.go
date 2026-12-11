@@ -33,12 +33,12 @@ const (
 	// MessageStateEnumTypeUnavailable is "Unavailable": "Message only to be
 	// shown while the Charging Station is in unavailable state."
 	MessageStateEnumTypeUnavailable MessageStateEnumType = "Unavailable"
-	// MessageStateEnumTypeSuspended is "Suspended": "Message only to be shown
-	// when Charging Station (or EV) has suspending the charging during a
+	// MessageStateEnumTypeSuspended is "Suspended": "(2.1) Message only to be
+	// shown when Charging Station (or EV) has suspending the charging during a
 	// transaction."
 	MessageStateEnumTypeSuspended MessageStateEnumType = "Suspended"
-	// MessageStateEnumTypeDischarging is "Discharging": "Message only to be
-	// shown while the EV is discharging."
+	// MessageStateEnumTypeDischarging is "Discharging": "(2.1) Message only to
+	// be shown while the EV is discharging."
 	MessageStateEnumTypeDischarging MessageStateEnumType = "Discharging"
 )
 

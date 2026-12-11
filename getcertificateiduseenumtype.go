@@ -41,7 +41,7 @@ const (
 	// Manufacturer certificate."
 	GetCertificateIdUseEnumTypeManufacturerRootCertificate GetCertificateIdUseEnumType = "ManufacturerRootCertificate"
 	// GetCertificateIdUseEnumTypeOEMRootCertificate is "OEMRootCertificate":
-	// "OEM root certificate for 2-way TLS with EV."
+	// "(2.1) OEM root certificate for 2-way TLS with EV."
 	GetCertificateIdUseEnumTypeOEMRootCertificate GetCertificateIdUseEnumType = "OEMRootCertificate"
 )
 

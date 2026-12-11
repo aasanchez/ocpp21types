@@ -36,7 +36,7 @@ const (
 	// LocationEnumTypeOutlet is "Outlet": "Measurement at a Connector. Default
 	// value."
 	LocationEnumTypeOutlet LocationEnumType = "Outlet"
-	// LocationEnumTypeUpstream is "Upstream": "Measurement taken from an
+	// LocationEnumTypeUpstream is "Upstream": "(2.1) Measurement taken from an
 	// upstream local grid meter of the premise. This can be useful for
 	// charging stations that are connected "behind the meter" of a building,
 	// and that are able to read the building energy meter."

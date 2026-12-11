@@ -30,10 +30,10 @@ const (
 	// ReasonEnumTypeEmergencyStop is "EmergencyStop": "Emergency stop button
 	// was used. (Failed)"
 	ReasonEnumTypeEmergencyStop ReasonEnumType = "EmergencyStop"
-	// ReasonEnumTypeEnergyLimitReached is "EnergyLimitReached": "Deprecated,
-	// because it stops energy transfer, not the transaction. EV charging
-	// session reached a locally enforced maximum energy transfer limit.
-	// (Successful)"
+	// ReasonEnumTypeEnergyLimitReached is "EnergyLimitReached":
+	// "(2.1) Deprecated, because it stops energy transfer, not the
+	// transaction. EV charging session reached a locally enforced maximum
+	// energy transfer limit. (Successful)"
 	ReasonEnumTypeEnergyLimitReached ReasonEnumType = "EnergyLimitReached"
 	// ReasonEnumTypeEVDisconnected is "EVDisconnected": "Disconnecting of
 	// cable, vehicle moved away from inductive charge unit. (Successful)"
@@ -52,7 +52,7 @@ const (
 	// transaction. Examples: presenting an IdToken tag, pressing a button to
 	// stop. (Successful)"
 	ReasonEnumTypeLocal ReasonEnumType = "Local"
-	// ReasonEnumTypeLocalOutOfCredit is "LocalOutOfCredit": "Deprecated,
+	// ReasonEnumTypeLocalOutOfCredit is "LocalOutOfCredit": "(2.1) Deprecated,
 	// because it stops energy transfer, not the transaction. A local credit
 	// limit enforced through the Charging Station has been exceeded.
 	// (Successful)"
@@ -76,15 +76,15 @@ const (
 	// termination using a smartphone app, exceeding a (non local) prepaid
 	// credit. (Successful)"
 	ReasonEnumTypeRemote ReasonEnumType = "Remote"
-	// ReasonEnumTypeSOCLimitReached is "SOCLimitReached": "Deprecated, because
-	// it stops energy transfer, not the transaction. Electric vehicle has
-	// reported reaching a locally enforced maximum battery State of Charge
+	// ReasonEnumTypeSOCLimitReached is "SOCLimitReached": "(2.1) Deprecated,
+	// because it stops energy transfer, not the transaction. Electric vehicle
+	// has reported reaching a locally enforced maximum battery State of Charge
 	// (SOC). (Successful)"
 	ReasonEnumTypeSOCLimitReached ReasonEnumType = "SOCLimitReached"
 	// ReasonEnumTypeStoppedByEV is "StoppedByEV": "The transaction was stopped
 	// by the EV. (Successful)"
 	ReasonEnumTypeStoppedByEV ReasonEnumType = "StoppedByEV"
-	// ReasonEnumTypeTimeLimitReached is "TimeLimitReached": "Deprecated,
+	// ReasonEnumTypeTimeLimitReached is "TimeLimitReached": "(2.1) Deprecated,
 	// because it stops energy transfer, not the transaction. EV charging
 	// session reached a locally enforced time limit. (Successful)"
 	ReasonEnumTypeTimeLimitReached ReasonEnumType = "TimeLimitReached"
@@ -92,7 +92,7 @@ const (
 	// (Failed)"
 	ReasonEnumTypeTimeout ReasonEnumType = "Timeout"
 	// ReasonEnumTypeReqEnergyTransferRejected is "ReqEnergyTransferRejected":
-	// "CSMS cannot accept the requested energy transfer type. (Failed)"
+	// "(2.1) CSMS cannot accept the requested energy transfer type. (Failed)"
 	ReasonEnumTypeReqEnergyTransferRejected ReasonEnumType = "ReqEnergyTransferRejected"
 )
 

@@ -44,8 +44,8 @@ const (
 	// "Given Transaction not known/ongoing."
 	DisplayMessageStatusEnumTypeUnknownTransaction DisplayMessageStatusEnumType = "UnknownTransaction"
 	// DisplayMessageStatusEnumTypeLanguageNotSupported is
-	// "LanguageNotSupported": "Message contains one or more languages that are
-	// not supported by Charging Station."
+	// "LanguageNotSupported": "(2.1) Message contains one or more languages
+	// that are not supported by Charging Station."
 	DisplayMessageStatusEnumTypeLanguageNotSupported DisplayMessageStatusEnumType = "LanguageNotSupported"
 )
 

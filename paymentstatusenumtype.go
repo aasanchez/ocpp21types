@@ -6,7 +6,7 @@ import "fmt"
 var _ fmt.Stringer = PaymentStatusEnumType("")
 
 // PaymentStatusEnumType is the OCPP 2.1 enumeration PaymentStatusEnumType:
-// "Status of the settlement of an ad hoc payment."
+// "(2.1) Status of the settlement of an ad hoc payment."
 //
 // Part 2 says that PaymentStatusEnumType is used by:
 // notifySettlement:NotifySettlementRequest.

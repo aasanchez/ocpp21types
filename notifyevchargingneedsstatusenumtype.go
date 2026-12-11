@@ -24,19 +24,19 @@ const (
 	// NotifyEVChargingNeedsStatusEnumTypeAccepted is "Accepted": "A schedule
 	// will be provided momentarily."
 	NotifyEVChargingNeedsStatusEnumTypeAccepted NotifyEVChargingNeedsStatusEnumType = "Accepted"
-	// NotifyEVChargingNeedsStatusEnumTypeRejected is "Rejected": "Service not
-	// available. No charging profile can be provided. For an ISO 15118-20
-	// session this is used to convey that the requested energy transfer type
-	// is not possible."
+	// NotifyEVChargingNeedsStatusEnumTypeRejected is "Rejected": "(2.1)
+	// Service not available. No charging profile can be provided. For an ISO
+	// 15118-20 session this is used to convey that the requested energy
+	// transfer type is not possible."
 	NotifyEVChargingNeedsStatusEnumTypeRejected NotifyEVChargingNeedsStatusEnumType = "Rejected"
 	// NotifyEVChargingNeedsStatusEnumTypeProcessing is "Processing": "The CSMS
 	// is gathering information to provide a schedule."
 	NotifyEVChargingNeedsStatusEnumTypeProcessing NotifyEVChargingNeedsStatusEnumType = "Processing"
 	// NotifyEVChargingNeedsStatusEnumTypeNoChargingProfile is
-	// "NoChargingProfile": "CSMS will not provide a charging profile at this
-	// time. CS should not wait for it. For an ISO 15118-20 session this value
-	// is used instead of Rejected to differentiate between the situation where
-	// no charging profile is available (NoChargingProfile) and requested
+	// "NoChargingProfile": "(2.1) CSMS will not provide a charging profile at
+	// this time. CS should not wait for it. For an ISO 15118-20 session this
+	// value is used instead of Rejected to differentiate between the situation
+	// where no charging profile is available (NoChargingProfile) and requested
 	// energy transfer type is not available (Rejected)."
 	NotifyEVChargingNeedsStatusEnumTypeNoChargingProfile NotifyEVChargingNeedsStatusEnumType = "NoChargingProfile"
 )

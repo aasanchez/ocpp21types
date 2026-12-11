@@ -5,8 +5,8 @@ import "fmt"
 // Compile-time interface verification.
 var _ fmt.Stringer = ControlModeEnumType("")
 
-// ControlModeEnumType is the OCPP 2.1 enumeration ControlModeEnumType: "ISO
-// 15118-20 service parameter for control mode"
+// ControlModeEnumType is the OCPP 2.1 enumeration ControlModeEnumType: "(2.1)
+// ISO 15118-20 service parameter for control mode"
 //
 // Part 2 says that ControlModeEnumType is used by: Common:ChargingNeedsType.
 //

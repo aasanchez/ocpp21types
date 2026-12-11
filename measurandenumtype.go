@@ -53,60 +53,61 @@ const (
 	// current flow from EV"
 	MeasurandEnumTypeCurrentExport MeasurandEnumType = "Current.Export"
 	// MeasurandEnumTypeCurrentExportOffered is "Current.Export.Offered":
-	// "Maximum current EV is offered to export. Min(EV, EVSE)"
+	// "(2.1) Maximum current EV is offered to export. Min(EV, EVSE)"
 	MeasurandEnumTypeCurrentExportOffered MeasurandEnumType = "Current.Export.Offered"
 	// MeasurandEnumTypeCurrentExportMinimum is "Current.Export.Minimum":
-	// "Minimum current EV can discharge with. Max(EV, EVSE)"
+	// "(2.1) Minimum current EV can discharge with. Max(EV, EVSE)"
 	MeasurandEnumTypeCurrentExportMinimum MeasurandEnumType = "Current.Export.Minimum"
 	// MeasurandEnumTypeCurrentImport is "Current.Import": "Instantaneous
 	// current flow to EV"
 	MeasurandEnumTypeCurrentImport MeasurandEnumType = "Current.Import"
 	// MeasurandEnumTypeCurrentImportOffered is "Current.Import.Offered":
-	// "Maximum current offered to EV."
+	// "(2.1) Maximum current offered to EV."
 	MeasurandEnumTypeCurrentImportOffered MeasurandEnumType = "Current.Import.Offered"
 	// MeasurandEnumTypeCurrentImportMinimum is "Current.Import.Minimum":
-	// "Minimum current EV can be charged with. Max(EV, EVSE)."
+	// "(2.1) Minimum current EV can be charged with. Max(EV, EVSE)."
 	MeasurandEnumTypeCurrentImportMinimum MeasurandEnumType = "Current.Import.Minimum"
 	// MeasurandEnumTypeCurrentOffered is "Current.Offered": "Maximum current
 	// offered to EV. Synonymous to Current.Import.Offered."
 	MeasurandEnumTypeCurrentOffered MeasurandEnumType = "Current.Offered"
-	// MeasurandEnumTypeDisplayPresentSOC is "Display.PresentSOC": "Current
-	// state of charge of the EV battery."
+	// MeasurandEnumTypeDisplayPresentSOC is "Display.PresentSOC": "(2.1)
+	// Current state of charge of the EV battery."
 	MeasurandEnumTypeDisplayPresentSOC MeasurandEnumType = "Display.PresentSOC"
-	// MeasurandEnumTypeDisplayMinimumSOC is "Display.MinimumSOC": "Minimum
-	// State of Charge EV needs after charging of the EV battery the EV to keep
-	// throughout the charging session."
+	// MeasurandEnumTypeDisplayMinimumSOC is "Display.MinimumSOC": "(2.1)
+	// Minimum State of Charge EV needs after charging of the EV battery the EV
+	// to keep throughout the charging session."
 	MeasurandEnumTypeDisplayMinimumSOC MeasurandEnumType = "Display.MinimumSOC"
-	// MeasurandEnumTypeDisplayTargetSOC is "Display.TargetSOC": "Target State
-	// of Charge of the EV battery EV needs after charging."
+	// MeasurandEnumTypeDisplayTargetSOC is "Display.TargetSOC": "(2.1) Target
+	// State of Charge of the EV battery EV needs after charging."
 	MeasurandEnumTypeDisplayTargetSOC MeasurandEnumType = "Display.TargetSOC"
-	// MeasurandEnumTypeDisplayMaximumSOC is "Display.MaximumSOC": "The SOC at
-	// which the EV will prohibit any further charging."
+	// MeasurandEnumTypeDisplayMaximumSOC is "Display.MaximumSOC": "(2.1) The
+	// SOC at which the EV will prohibit any further charging."
 	MeasurandEnumTypeDisplayMaximumSOC MeasurandEnumType = "Display.MaximumSOC"
 	// MeasurandEnumTypeDisplayRemainingTimeToMinimumSOC is
-	// "Display.RemainingTimeToMinimumSOC": "The remaining time it takes to
-	// reach the minimum SOC. It is communicated as the offset in seconds from
-	// the point in time this value was received from EV."
+	// "Display.RemainingTimeToMinimumSOC": "(2.1) The remaining time it takes
+	// to reach the minimum SOC. It is communicated as the offset in seconds
+	// from the point in time this value was received from EV."
 	MeasurandEnumTypeDisplayRemainingTimeToMinimumSOC MeasurandEnumType = "Display.RemainingTimeToMinimumSOC"
 	// MeasurandEnumTypeDisplayRemainingTimeToTargetSOC is
-	// "Display.RemainingTimeToTargetSOC": "The remaining time it takes to
-	// reach the TargetSOC. It is communicated as the offset in seconds from
+	// "Display.RemainingTimeToTargetSOC": "(2.1) The remaining time it takes
+	// to reach the TargetSOC. It is communicated as the offset in seconds from
 	// the point in time this value was received from EV."
 	MeasurandEnumTypeDisplayRemainingTimeToTargetSOC MeasurandEnumType = "Display.RemainingTimeToTargetSOC"
 	// MeasurandEnumTypeDisplayRemainingTimeToMaximumSOC is
-	// "Display.RemainingTimeToMaximumSOC": "The remaining time it takes to
-	// reach the maximum SOC. It is communicated as the offset in seconds from
-	// the point in time this value was received from EV."
+	// "Display.RemainingTimeToMaximumSOC": "(2.1) The remaining time it takes
+	// to reach the maximum SOC. It is communicated as the offset in seconds
+	// from the point in time this value was received from EV."
 	MeasurandEnumTypeDisplayRemainingTimeToMaximumSOC MeasurandEnumType = "Display.RemainingTimeToMaximumSOC"
 	// MeasurandEnumTypeDisplayChargingComplete is "Display.ChargingComplete":
-	// "Indication if the charging is complete from EV point of view (value =
-	// 1)."
+	// "(2.1) Indication if the charging is complete from EV point of view
+	// (value = 1)."
 	MeasurandEnumTypeDisplayChargingComplete MeasurandEnumType = "Display.ChargingComplete"
 	// MeasurandEnumTypeDisplayBatteryEnergyCapacity is
-	// "Display.BatteryEnergyCapacity": "The calculated amount of electrical
-	// Energy in Wh stored in the battery when the displayed SOC equals 100 %."
+	// "Display.BatteryEnergyCapacity": "(2.1) The calculated amount of
+	// electrical Energy in Wh stored in the battery when the displayed SOC
+	// equals 100 %."
 	MeasurandEnumTypeDisplayBatteryEnergyCapacity MeasurandEnumType = "Display.BatteryEnergyCapacity"
-	// MeasurandEnumTypeDisplayInletHot is "Display.InletHot": "Inlet
+	// MeasurandEnumTypeDisplayInletHot is "Display.InletHot": "(2.1) Inlet
 	// temperature too high to accept specific operating condition."
 	MeasurandEnumTypeDisplayInletHot MeasurandEnumType = "Display.InletHot"
 	// MeasurandEnumTypeEnergyActiveExportInterval is
@@ -134,25 +135,25 @@ const (
 	// electrical meter measuring energy imported (from the grid supply)."
 	MeasurandEnumTypeEnergyActiveImportRegister MeasurandEnumType = "Energy.Active.Import.Register"
 	// MeasurandEnumTypeEnergyActiveImportCableLoss is
-	// "Energy.Active.Import.CableLoss": "Calculated energy loss after energy
-	// meter. Will be reset to 0 at start of transaction. Unit is Wh."
+	// "Energy.Active.Import.CableLoss": "(2.1) Calculated energy loss after
+	// energy meter. Will be reset to 0 at start of transaction. Unit is Wh."
 	MeasurandEnumTypeEnergyActiveImportCableLoss MeasurandEnumType = "Energy.Active.Import.CableLoss"
 	// MeasurandEnumTypeEnergyActiveImportLocalGenerationRegister is
-	// "Energy.Active.Import.LocalGeneration.Register": "Cumulative amount of
-	// imported energy that was from local generation. Value will be cumulative
-	// during a transaction, but is allowed to be reset to 0 at start of a
-	// transaction."
+	// "Energy.Active.Import.LocalGeneration.Register": "(2.1) Cumulative
+	// amount of imported energy that was from local generation. Value will be
+	// cumulative during a transaction, but is allowed to be reset to 0 at
+	// start of a transaction."
 	MeasurandEnumTypeEnergyActiveImportLocalGenerationRegister MeasurandEnumType = "Energy.Active.Import.LocalGeneration.Register"
 	// MeasurandEnumTypeEnergyActiveNet is "Energy.Active.Net": "Numerical
 	// value read from the “net active electrical energy" (Wh or kWh)
 	// register."
 	MeasurandEnumTypeEnergyActiveNet MeasurandEnumType = "Energy.Active.Net"
 	// MeasurandEnumTypeEnergyActiveSetpointInterval is
-	// "Energy.Active.Setpoint.Interval": "Energy during interval when Setpoint
-	// would be followed exactly, as calculated by Charging Station. Relevant
-	// when Setpoint changes frequently during an interval as result of
-	// LocalLoadBalancing or LocalFrequencyControl. Can be negative if energy
-	// was exported."
+	// "Energy.Active.Setpoint.Interval": "(2.1) Energy during interval when
+	// Setpoint would be followed exactly, as calculated by Charging Station.
+	// Relevant when Setpoint changes frequently during an interval as result
+	// of LocalLoadBalancing or LocalFrequencyControl. Can be negative if
+	// energy was exported."
 	MeasurandEnumTypeEnergyActiveSetpointInterval MeasurandEnumType = "Energy.Active.Setpoint.Interval"
 	// MeasurandEnumTypeEnergyApparentExport is "Energy.Apparent.Export":
 	// "Numerical value read from the "apparent electrical export energy" (VAh
@@ -197,25 +198,27 @@ const (
 	// value read from the “net reactive electrical energy" (varh or kvarh)
 	// register."
 	MeasurandEnumTypeEnergyReactiveNet MeasurandEnumType = "Energy.Reactive.Net"
-	// MeasurandEnumTypeEnergyRequestTarget is "EnergyRequest.Target": "Energy
-	// to requested state of charge. (Wh)"
+	// MeasurandEnumTypeEnergyRequestTarget is "EnergyRequest.Target": "(2.1)
+	// Energy to requested state of charge. (Wh)"
 	MeasurandEnumTypeEnergyRequestTarget MeasurandEnumType = "EnergyRequest.Target"
-	// MeasurandEnumTypeEnergyRequestMinimum is "EnergyRequest.Minimum":
-	// "Energy to minimum allowed state of charge. (Wh)"
+	// MeasurandEnumTypeEnergyRequestMinimum is "EnergyRequest.Minimum": "(2.1)
+	// Energy to minimum allowed state of charge. (Wh)"
 	MeasurandEnumTypeEnergyRequestMinimum MeasurandEnumType = "EnergyRequest.Minimum"
-	// MeasurandEnumTypeEnergyRequestMaximum is "EnergyRequest.Maximum":
-	// "Energy to maximum allowed state of charge. (Wh)"
+	// MeasurandEnumTypeEnergyRequestMaximum is "EnergyRequest.Maximum": "(2.1)
+	// Energy to maximum allowed state of charge. (Wh)"
 	MeasurandEnumTypeEnergyRequestMaximum MeasurandEnumType = "EnergyRequest.Maximum"
 	// MeasurandEnumTypeEnergyRequestMinimumV2X is "EnergyRequest.Minimum.V2X":
-	// "Energy to minimum state of charge for cycling (V2X) activity. Positive
-	// value means that current state of charge is below V2X range. (Wh)"
+	// "(2.1) Energy to minimum state of charge for cycling (V2X) activity.
+	// Positive value means that current state of charge is below V2X range.
+	// (Wh)"
 	MeasurandEnumTypeEnergyRequestMinimumV2X MeasurandEnumType = "EnergyRequest.Minimum.V2X"
 	// MeasurandEnumTypeEnergyRequestMaximumV2X is "EnergyRequest.Maximum.V2X":
-	// "Energy to maximum state of charge for cycling (V2X) activity. Negative
-	// value means that current state of charge is above V2X range. (Wh)"
+	// "(2.1) Energy to maximum state of charge for cycling (V2X) activity.
+	// Negative value means that current state of charge is above V2X range.
+	// (Wh)"
 	MeasurandEnumTypeEnergyRequestMaximumV2X MeasurandEnumType = "EnergyRequest.Maximum.V2X"
-	// MeasurandEnumTypeEnergyRequestBulk is "EnergyRequest.Bulk": "Energy to
-	// end of bulk charging. (Wh)"
+	// MeasurandEnumTypeEnergyRequestBulk is "EnergyRequest.Bulk": "(2.1)
+	// Energy to end of bulk charging. (Wh)"
 	MeasurandEnumTypeEnergyRequestBulk MeasurandEnumType = "EnergyRequest.Bulk"
 	// MeasurandEnumTypeFrequency is "Frequency": "Instantaneous reading of
 	// powerline frequency."
@@ -226,28 +229,28 @@ const (
 	// MeasurandEnumTypePowerActiveImport is "Power.Active.Import":
 	// "Instantaneous active power imported by EV. (W or kW)"
 	MeasurandEnumTypePowerActiveImport MeasurandEnumType = "Power.Active.Import"
-	// MeasurandEnumTypePowerActiveSetpoint is "Power.Active.Setpoint": "Power
-	// setpoint for charging or discharging (negative for discharging), that
-	// should be followed as close as possible."
+	// MeasurandEnumTypePowerActiveSetpoint is "Power.Active.Setpoint": "(2.1)
+	// Power setpoint for charging or discharging (negative for discharging),
+	// that should be followed as close as possible."
 	MeasurandEnumTypePowerActiveSetpoint MeasurandEnumType = "Power.Active.Setpoint"
-	// MeasurandEnumTypePowerActiveResidual is "Power.Active.Residual":
-	// "Difference between the given charging setpoint and the actual power
+	// MeasurandEnumTypePowerActiveResidual is "Power.Active.Residual": "(2.1)
+	// Difference between the given charging setpoint and the actual power
 	// measured. Can be negative."
 	MeasurandEnumTypePowerActiveResidual MeasurandEnumType = "Power.Active.Residual"
-	// MeasurandEnumTypePowerExportMinimum is "Power.Export.Minimum": "Minimum
-	// power the EV can be discharged with. Max(EV, EVSE)"
+	// MeasurandEnumTypePowerExportMinimum is "Power.Export.Minimum": "(2.1)
+	// Minimum power the EV can be discharged with. Max(EV, EVSE)"
 	MeasurandEnumTypePowerExportMinimum MeasurandEnumType = "Power.Export.Minimum"
-	// MeasurandEnumTypePowerExportOffered is "Power.Export.Offered": "Power
-	// offered to EV for discharging. Min(EV, EVSE)"
+	// MeasurandEnumTypePowerExportOffered is "Power.Export.Offered": "(2.1)
+	// Power offered to EV for discharging. Min(EV, EVSE)"
 	MeasurandEnumTypePowerExportOffered MeasurandEnumType = "Power.Export.Offered"
 	// MeasurandEnumTypePowerFactor is "Power.Factor": "Instantaneous power
 	// factor of total energy flow"
 	MeasurandEnumTypePowerFactor MeasurandEnumType = "Power.Factor"
-	// MeasurandEnumTypePowerImportOffered is "Power.Import.Offered": "Power
-	// offered to EV for charging. Min(EV, EVSE)"
+	// MeasurandEnumTypePowerImportOffered is "Power.Import.Offered": "(2.1)
+	// Power offered to EV for charging. Min(EV, EVSE)"
 	MeasurandEnumTypePowerImportOffered MeasurandEnumType = "Power.Import.Offered"
-	// MeasurandEnumTypePowerImportMinimum is "Power.Import.Minimum": "Minimum
-	// power the EV can be charged with. Max(EV, EVSE)"
+	// MeasurandEnumTypePowerImportMinimum is "Power.Import.Minimum": "(2.1)
+	// Minimum power the EV can be charged with. Max(EV, EVSE)"
 	MeasurandEnumTypePowerImportMinimum MeasurandEnumType = "Power.Import.Minimum"
 	// MeasurandEnumTypePowerOffered is "Power.Offered": "Maximum power offered
 	// to EV. Synonymous to Power.Import.Offered."
@@ -266,11 +269,11 @@ const (
 	// station grid connection. For location = Outlet and evseId > 0: voltage
 	// at EVSE outlet towards the EV."
 	MeasurandEnumTypeVoltage MeasurandEnumType = "Voltage"
-	// MeasurandEnumTypeVoltageMinimum is "Voltage.Minimum": "Minimum voltage
-	// the EV can be charged or discharged with. Max(EV, EVSE)"
+	// MeasurandEnumTypeVoltageMinimum is "Voltage.Minimum": "(2.1) Minimum
+	// voltage the EV can be charged or discharged with. Max(EV, EVSE)"
 	MeasurandEnumTypeVoltageMinimum MeasurandEnumType = "Voltage.Minimum"
-	// MeasurandEnumTypeVoltageMaximum is "Voltage.Maximum": "Maximum voltage
-	// the EV can be charged or discharged with. Min(EV, EVSE)"
+	// MeasurandEnumTypeVoltageMaximum is "Voltage.Maximum": "(2.1) Maximum
+	// voltage the EV can be charged or discharged with. Min(EV, EVSE)"
 	MeasurandEnumTypeVoltageMaximum MeasurandEnumType = "Voltage.Maximum"
 )
 
