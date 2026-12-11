@@ -12,9 +12,9 @@ Charge Point Protocol (OCPP) 2.1** specification, Edition 2, Part 2, with
 the errata sheet 2026-09. The types teach the spec: each one carries the
 name, the rules and the section of the spec in its godoc.
 
-> **Status:** in development. The module has the primitive datatypes and the
-> core datatypes, and no release yet. The plan adds the other datatypes and
-> enumerations in small pull requests; v1.0.0 is the first release.
+> **Status:** in development. The module has the primitive datatypes, the
+> core datatypes and every enumeration, and no release yet. The plan adds the
+> other datatypes in small pull requests; v1.0.0 is the first release.
 
 ## Overview
 
@@ -217,8 +217,127 @@ messages. Advice such as "should" and "strongly advised" is not checked.
 
 | Spec type | Section |
 |---|---|
+| `APNAuthenticationEnumType` | 3.1 |
+| `AttributeEnumType` | 3.2 |
 | `AuthorizationStatusEnumType` | 3.3 |
+| `AuthorizeCertificateStatusEnumType` | 3.4 |
+| `BatterySwapEventEnumType` | 3.5 |
+| `BootReasonEnumType` | 3.6 |
+| `CancelReservationStatusEnumType` | 3.7 |
+| `CertificateActionEnumType` | 3.8 |
+| `CertificateSignedStatusEnumType` | 3.9 |
+| `CertificateSigningUseEnumType` | 3.10 |
+| `CertificateStatusEnumType` | 3.11 |
+| `CertificateStatusSourceEnumType` | 3.12 |
+| `ChangeAvailabilityStatusEnumType` | 3.13 |
+| `ChargingProfileKindEnumType` | 3.14 |
+| `ChargingProfilePurposeEnumType` | 3.15 |
+| `ChargingProfileStatusEnumType` | 3.16 |
+| `ChargingRateUnitEnumType` | 3.17 |
+| `ChargingStateEnumType` | 3.18 |
+| `ClearCacheStatusEnumType` | 3.19 |
+| `ClearChargingProfileStatusEnumType` | 3.20 |
+| `ClearMessageStatusEnumType` | 3.21 |
+| `ClearMonitoringStatusEnumType` | 3.22 |
+| `ComponentCriterionEnumType` | 3.23 |
+| `ConnectorStatusEnumType` | 3.24 |
+| `ControlModeEnumType` | 3.25 |
+| `CostDimensionEnumType` | 3.26 |
+| `CostKindEnumType` | 3.27 |
+| `CustomerInformationStatusEnumType` | 3.28 |
+| `DataEnumType` | 3.29 |
+| `DataTransferStatusEnumType` | 3.30 |
+| `DayOfWeekEnumType` | 3.31 |
+| `DeleteCertificateStatusEnumType` | 3.32 |
+| `DERControlEnumType` | 3.33 |
+| `DERControlStatusEnumType` | 3.34 |
+| `DERUnitEnumType` | 3.35 |
+| `DisplayMessageStatusEnumType` | 3.36 |
+| `EnergyTransferModeEnumType` | 3.37 |
+| `EventNotificationEnumType` | 3.38 |
+| `EventTriggerEnumType` | 3.39 |
+| `EvseKindEnumType` | 3.40 |
+| `FirmwareStatusEnumType` | 3.41 |
+| `GenericDeviceModelStatusEnumType` | 3.42 |
+| `GenericStatusEnumType` | 3.43 |
+| `GetCertificateIdUseEnumType` | 3.44 |
+| `GetCertificateStatusEnumType` | 3.45 |
+| `GetChargingProfileStatusEnumType` | 3.46 |
+| `GetDisplayMessagesStatusEnumType` | 3.47 |
+| `GetInstalledCertificateStatusEnumType` | 3.48 |
+| `GetVariableStatusEnumType` | 3.49 |
+| `GridEventFaultEnumType` | 3.50 |
+| `HashAlgorithmEnumType` | 3.51 |
+| `InstallCertificateStatusEnumType` | 3.52 |
+| `InstallCertificateUseEnumType` | 3.53 |
+| `IslandingDetectionEnumType` | 3.54 |
+| `Iso15118EVCertificateStatusEnumType` | 3.55 |
+| `LocationEnumType` | 3.56 |
+| `LogEnumType` | 3.57 |
+| `LogStatusEnumType` | 3.58 |
+| `MeasurandEnumType` | 3.59 |
 | `MessageFormatEnumType` | 3.60 |
+| `MessagePriorityEnumType` | 3.61 |
+| `MessageStateEnumType` | 3.62 |
+| `MessageTriggerEnumType` | 3.63 |
+| `MobilityNeedsModeEnumType` | 3.64 |
+| `MonitorEnumType` | 3.65 |
+| `MonitoringBaseEnumType` | 3.66 |
+| `MonitoringCriterionEnumType` | 3.67 |
+| `MutabilityEnumType` | 3.68 |
+| `NotifyAllowedEnergyTransferStatusEnumType` | 3.69 |
+| `NotifyEVChargingNeedsStatusEnumType` | 3.70 |
+| `OCPPInterfaceEnumType` | 3.71 |
+| `OCPPTransportEnumType` | 3.72 |
+| `OCPPVersionEnumType` | 3.73 |
+| `OperationalStatusEnumType` | 3.74 |
+| `OperationModeEnumType` | 3.75 |
+| `PaymentStatusEnumType` | 3.76 |
+| `PhaseEnumType` | 3.77 |
+| `PowerDuringCessationEnumType` | 3.78 |
+| `PreconditioningStatusEnumType` | 3.79 |
+| `PriorityChargingStatusEnumType` | 3.80 |
+| `PublishFirmwareStatusEnumType` | 3.81 |
+| `ReadingContextEnumType` | 3.82 |
+| `ReasonEnumType` | 3.83 |
+| `RecurrencyKindEnumType` | 3.84 |
+| `RegistrationStatusEnumType` | 3.85 |
+| `ReportBaseEnumType` | 3.86 |
+| `RequestStartStopStatusEnumType` | 3.87 |
+| `ReservationUpdateStatusEnumType` | 3.88 |
+| `ReserveNowStatusEnumType` | 3.89 |
+| `ResetEnumType` | 3.90 |
+| `ResetStatusEnumType` | 3.91 |
+| `SendLocalListStatusEnumType` | 3.92 |
+| `SetMonitoringStatusEnumType` | 3.93 |
+| `SetNetworkProfileStatusEnumType` | 3.94 |
+| `SetVariableStatusEnumType` | 3.95 |
+| `TariffChangeStatusEnumType` | 3.96 |
+| `TariffClearStatusEnumType` | 3.97 |
+| `TariffCostEnumType` | 3.98 |
+| `TariffGetStatusEnumType` | 3.99 |
+| `TariffKindEnumType` | 3.100 |
+| `TariffSetStatusEnumType` | 3.101 |
+| `TransactionEventEnumType` | 3.102 |
+| `TriggerMessageStatusEnumType` | 3.103 |
+| `TriggerReasonEnumType` | 3.104 |
+| `UnlockStatusEnumType` | 3.105 |
+| `UnpublishFirmwareStatusEnumType` | 3.106 |
+| `UpdateEnumType` | 3.107 |
+| `UpdateFirmwareStatusEnumType` | 3.108 |
+| `UploadLogStatusEnumType` | 3.109 |
+| `VPNEnumType` | 3.110 |
+
+The table lists all 110 enumerations of section 3. Their values match the
+JSON schemas of Part 3.
+
+`OCPPTransportEnumType` accepts `SOAP`, because section 3.72 and the JSON
+schemas list it. The sentence "SOAP is currently not a valid value for OCPP
+2.0" is a rule of the datatype that uses the value.
+
+`DERControlEnumType` accepts `PowerMonitoringMustTrip`. Errata 2026-09, item
+2.30, marks it "Not valid as a DER control!" but keeps it in the
+enumeration.
 
 ### Standardized string values (Part 2 - Appendices, chapter 7)
 
@@ -233,7 +352,7 @@ that a value is in the list: the spec allows other values. The constants
 drop the `-` of a value from the Go name, for example
 `ConnectorEnumStringTypeCGBTDC` is `cGBT-DC`.
 
-The other datatypes and enumerations arrive in the next pull requests.
+The other datatypes arrive in the next pull requests.
 
 ## Development
 
