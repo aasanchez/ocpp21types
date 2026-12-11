@@ -17,6 +17,18 @@ links the pull request.
 
 ## [Unreleased]
 
+### Features
+
+- Primitive datatypes of Part 2, Generic, section 2.1.4: `String3` to
+  `String32768` (string[0..n], valid UTF-8, at most n characters),
+  `IdentifierString6` to `IdentifierString255` (identifierString[0..n], its
+  character set, case-insensitive `Equal`), `Integer` (32 bit), `Decimal`
+  and `DateTime` (RFC 3339 with at most 3 decimal places, Generic,
+  section 3.1) ([#3](https://github.com/aasanchez/ocpp21types/pull/3)).
+- `ValidationError`, `ValidationErrors`, `ErrEmptyValue` and
+  `ErrInvalidValue`. `Section` names the part of Part 2, for example
+  "Generic 2.1.4" ([#3](https://github.com/aasanchez/ocpp21types/pull/3)).
+
 ### Build System and CI
 
 - Go module `github.com/aasanchez/ocpp21types` (Go 1.26), and the lint
