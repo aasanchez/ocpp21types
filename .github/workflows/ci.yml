@@ -292,6 +292,12 @@ jobs:
             exit 0
           fi
 
+          # A base commit from before the Go module has no public API.
+          if ! git cat-file -e "${base}:go.mod" 2>/dev/null; then
+            echo "::notice::The base commit ${base} has no go.mod; skipping apidiff."
+            exit 0
+          fi
+
           echo "::notice::Comparing the public API with ${base}"
 
           worktree="$(mktemp -d)"
