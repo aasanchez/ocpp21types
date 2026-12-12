@@ -45,6 +45,12 @@ func (c *classText) list(field string, length int) {
 	}
 }
 
+// size writes a long text field by its length only, for example
+// "publicKey: [88 bytes]".
+func (c *classText) size(field, value string) {
+	c.add(field, "["+byteCount(len(value))+"]")
+}
+
 // addOptional writes the field when value is not nil.
 func addOptional[T fmt.Stringer](text *classText, field string, value *T) {
 	if value != nil {

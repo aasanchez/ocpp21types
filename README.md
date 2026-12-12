@@ -13,8 +13,9 @@ the errata sheet 2026-09. The types teach the spec: each one carries the
 name, the rules and the section of the spec in its godoc.
 
 > **Status:** in development. The module has the primitive datatypes, the
-> core datatypes, the device model, provisioning and security datatypes
-> and every enumeration, and no release yet. The plan adds the
+> core datatypes, the device model, provisioning, security, transaction,
+> metering and event stream datatypes and every enumeration, and no
+> release yet. The plan adds the
 > other datatypes in small pull requests; v1.0.0 is the first release.
 
 ## Overview
@@ -129,7 +130,8 @@ format, err := types.ParseMessageFormatEnumType("UTF8") // MessageFormatEnumType
 OCPP 2.1 turned three enumerations into strings "for more flexibility"
 (Part 2 - Appendices, chapter 7). Their fields are `String20`, and untyped
 constants hold the standardized values, for example
-`IdTokenEnumStringTypeISO14443`. Other values are allowed.
+`IdTokenEnumStringTypeISO14443`. Other values are allowed. Chapter 7 also
+lists the standardized values of `signingMethod` (`String50`).
 
 ### Errors
 
@@ -212,14 +214,23 @@ OCPP-J library checks them.
 | `GetVariableResultType` | 2.56 | `attributeStatus` required; `attributeValue` present when `attributeStatus` is `Accepted` |
 | `IdTokenInfoType` | 2.60 | `status` required; `chargingPriority` -9 to 9; each `evseId` >= 0; `language2` only with `language1` and different from it; nested `groupIdToken` and `personalMessage` valid |
 | `IdTokenType` | 2.61 | `idToken` empty when `type` is `NoAuthorization` (Appendices 7.1) |
+| `ConstantStreamDataType` | 2.28 | `id` and `variableMonitoringId` >= 0; nested `params` valid |
 | `MessageContentType` | 2.66 | `format` required; `content` 7-bit printable ASCII when `format` is `ASCII` (3.60) |
+| `MeterValueType` | 2.68 | At least one `sampledValue` item, each valid |
 | `ModemType` | 2.69 | None |
 | `NetworkConnectionProfileType` | 2.71 | `ocppInterface` and `ocppTransport` required; `ocppVersion`, when set, in its enumeration; `ocppTransport` is not `SOAP` (3.72); `securityProfile` >= 0; nested `vpn` and `apn` valid |
 | `OCSPRequestDataType` | 2.72 | `hashAlgorithm` required |
+| `PeriodicEventStreamParamsType` | 2.75 | `interval` and `values` >= 0 |
 | `ReportDataType` | 2.84 | `variableAttribute` has 1 to 4 items, each valid; nested `variableCharacteristics` valid |
+| `SampledValueType` | 2.87 | `measurand`, `context`, `phase` and `location`, when set, in their enumerations |
 | `SetVariableDataType` | 2.90 | `attributeType`, when set, in its enumeration |
 | `SetVariableResultType` | 2.91 | `attributeStatus` required; `attributeType`, when set, in its enumeration |
+| `SignedMeterValueType` | 2.92 | None |
 | `StatusInfoType` | 2.93 | None |
+| `StreamDataElementType` | 2.94, errata 2.29 | None |
+| `TransactionLimitType` | 2.110 | `maxSoC` 0 to 100 |
+| `TransactionType` | 2.111 | `chargingState`, `stoppedReason` and `operationMode`, when set, in their enumerations; nested `transactionLimit` valid |
+| `UnitOfMeasureType` | 2.112 | None |
 | `VariableAttributeType` | 2.116 | `value` present unless `mutability` is `WriteOnly` |
 | `VariableCharacteristicsType` | 2.117 | `dataType` required; `maxElements` >= 1; `valuesList` present when `dataType` is `OptionList`, `MemberList` or `SequenceList` |
 | `VariableType` | 2.119 | None |
@@ -238,8 +249,10 @@ example "Required when UpdateType is Full" (`AuthorizationData`).
 
 Not checked, because the spec describes the value but states no rule a
 type library can check: RFC 5646 language codes, the hexadecimal form of
-ISO 14443 and ISO 15693 tokens, and the content of `HTML` and `URI`
-messages. Advice such as "should" and "strongly advised" is not checked.
+ISO 14443 and ISO 15693 tokens, the content of `HTML` and `URI`
+messages, the hexadecimal form of certificate hashes and serial numbers,
+and the Base64 form of signed meter values. Advice such as "should" and
+"strongly advised" is not checked.
 
 ### Enumerations (Part 2, Enumerations)
 
@@ -374,8 +387,10 @@ enumeration.
 | `IdTokenEnumStringType` | 7.1 | `IdTokenEnumStringType<Value>`, 11 values |
 | `ChargingLimitSourceEnumStringType` | 7.2 | `ChargingLimitSourceEnumStringType<Value>`, 4 values |
 | `ConnectorEnumStringType` | 7.3 | `ConnectorEnumStringType<Value>`, 33 values |
+| `SigningMethodEnumStringType` | 7.4 | `SigningMethodEnumStringType<Value>`, 7 values |
 
-The fields that use them are `string[0..20]`. The package does not check
+The fields that use them are `string[0..20]`, and `signingMethod` is
+`string[0..50]`. The package does not check
 that a value is in the list: the spec allows other values. The constants
 drop the `-` of a value from the Go name, for example
 `ConnectorEnumStringTypeCGBTDC` is `cGBT-DC`.
