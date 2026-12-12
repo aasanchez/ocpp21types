@@ -14,8 +14,8 @@ name, the rules and the section of the spec in its godoc.
 
 > **Status:** in development. The module has the primitive datatypes, the
 > core datatypes, the device model, provisioning, security, transaction,
-> metering and event stream datatypes and every enumeration, and no
-> release yet. The plan adds the
+> metering, event stream and ISO 15118-20 price and power schedule
+> datatypes and every enumeration, and no release yet. The plan adds the
 > other datatypes in small pull requests; v1.0.0 is the first release.
 
 ## Overview
@@ -197,7 +197,9 @@ OCPP-J library checks them.
 
 | Spec type | Section | Rules checked besides the field types |
 |---|---|---|
+| `AbsolutePriceScheduleType` | 2.1 | `priceScheduleID` >= 0; `priceRuleStacks` has 1 to 1024 items, each valid; at most 10 `taxRules` and 5 `additionalSelectedServices`, each valid; nested `overstayRuleList` valid |
 | `AdditionalInfoType` | 2.3 | None |
+| `AdditionalSelectedServicesType` | 2.4 | None |
 | `AddressType` | 2.5 | None |
 | `APNType` | 2.6 | `apnAuthentication` required |
 | `AuthorizationData` | 2.7 | Nested `idToken` and `idTokenInfo` valid |
@@ -208,19 +210,32 @@ OCPP-J library checks them.
 | `ChargingStationType` | 2.21 | None |
 | `ComponentType` | 2.25 | `evse`, when set, is a valid `EVSEType` |
 | `ComponentVariableType` | 2.26 | None |
+| `ConstantStreamDataType` | 2.28 | `id` and `variableMonitoringId` >= 0; nested `params` valid |
 | `CustomDataType` | DataTransfer 1, Part 3 schema | None; custom properties are kept as JSON text |
+| `EVAbsolutePriceScheduleEntryType` | 2.40 | `evPriceRule` has 1 to 8 items |
+| `EVAbsolutePriceScheduleType` | 2.41 | `evAbsolutePriceScheduleEntries` has 1 to 1024 items, each valid |
+| `EVEnergyOfferType` | 2.42 | Nested `evPowerSchedule` and `evAbsolutePriceSchedule` valid |
+| `EVPowerScheduleEntryType` | 2.44 | None |
+| `EVPowerScheduleType` | 2.45 | `evPowerScheduleEntries` has 1 to 1024 items |
+| `EVPriceRuleType` | 2.46 | None |
 | `EVSEType` | 2.47 | `id` > 0; `connectorId` >= 0 |
 | `GetVariableDataType` | 2.55 | `attributeType`, when set, in its enumeration |
 | `GetVariableResultType` | 2.56 | `attributeStatus` required; `attributeValue` present when `attributeStatus` is `Accepted` |
 | `IdTokenInfoType` | 2.60 | `status` required; `chargingPriority` -9 to 9; each `evseId` >= 0; `language2` only with `language1` and different from it; nested `groupIdToken` and `personalMessage` valid |
 | `IdTokenType` | 2.61 | `idToken` empty when `type` is `NoAuthorization` (Appendices 7.1) |
-| `ConstantStreamDataType` | 2.28 | `id` and `variableMonitoringId` >= 0; nested `params` valid |
 | `MessageContentType` | 2.66 | `format` required; `content` 7-bit printable ASCII when `format` is `ASCII` (3.60) |
 | `MeterValueType` | 2.68 | At least one `sampledValue` item, each valid |
 | `ModemType` | 2.69 | None |
 | `NetworkConnectionProfileType` | 2.71 | `ocppInterface` and `ocppTransport` required; `ocppVersion`, when set, in its enumeration; `ocppTransport` is not `SOAP` (3.72); `securityProfile` >= 0; nested `vpn` and `apn` valid |
 | `OCSPRequestDataType` | 2.72 | `hashAlgorithm` required |
+| `OverstayRuleListType` | 2.73 | `overstayRule` has 1 to 5 items |
+| `OverstayRuleType` | 2.74 | None |
 | `PeriodicEventStreamParamsType` | 2.75 | `interval` and `values` >= 0 |
+| `PriceLevelScheduleEntryType` | 2.76 | `priceLevel` >= 0 |
+| `PriceLevelScheduleType` | 2.77 | `priceScheduleId` and `numberOfPriceLevels` >= 0; `priceLevelScheduleEntries` has 1 to 100 items, each valid |
+| `PriceRuleStackType` | 2.78 | `priceRule` has 1 to 8 items, each valid |
+| `PriceRuleType` | 2.79 | `carbonDioxideEmission` >= 0; `renewableGenerationPercentage` 0 to 100 |
+| `RationalNumberType` | 2.81 | None |
 | `ReportDataType` | 2.84 | `variableAttribute` has 1 to 4 items, each valid; nested `variableCharacteristics` valid |
 | `SampledValueType` | 2.87 | `measurand`, `context`, `phase` and `location`, when set, in their enumerations |
 | `SetVariableDataType` | 2.90 | `attributeType`, when set, in its enumeration |
@@ -228,6 +243,7 @@ OCPP-J library checks them.
 | `SignedMeterValueType` | 2.92 | None |
 | `StatusInfoType` | 2.93 | None |
 | `StreamDataElementType` | 2.94, errata 2.29 | None |
+| `TaxRuleType` | 2.106 | `taxRuleID` >= 0 |
 | `TransactionLimitType` | 2.110 | `maxSoC` 0 to 100 |
 | `TransactionType` | 2.111 | `chargingState`, `stoppedReason` and `operationMode`, when set, in their enumerations; nested `transactionLimit` valid |
 | `UnitOfMeasureType` | 2.112 | None |
@@ -251,8 +267,9 @@ Not checked, because the spec describes the value but states no rule a
 type library can check: RFC 5646 language codes, the hexadecimal form of
 ISO 14443 and ISO 15693 tokens, the content of `HTML` and `URI`
 messages, the hexadecimal form of certificate hashes and serial numbers,
-and the Base64 form of signed meter values. Advice such as "should" and
-"strongly advised" is not checked.
+the Base64 form of signed meter values, ISO 4217 currency codes, ISO
+639 language codes and the URN form of `priceAlgorithm`. Advice such as
+"should" and "strongly advised" is not checked.
 
 ### Enumerations (Part 2, Enumerations)
 

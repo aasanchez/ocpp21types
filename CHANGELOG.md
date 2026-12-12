@@ -19,6 +19,17 @@ links the pull request.
 
 ### Features
 
+- ISO 15118-20 price and power schedule datatypes of Part 2, Datatypes,
+  all new in 2.1: `AbsolutePriceScheduleType` (2.1),
+  `AdditionalSelectedServicesType` (2.4),
+  `EVAbsolutePriceScheduleEntryType` (2.40), `EVAbsolutePriceScheduleType`
+  (2.41), `EVEnergyOfferType` (2.42), `EVPowerScheduleEntryType` (2.44),
+  `EVPowerScheduleType` (2.45), `EVPriceRuleType` (2.46),
+  `OverstayRuleListType` (2.73), `OverstayRuleType` (2.74),
+  `PriceLevelScheduleEntryType` (2.76), `PriceLevelScheduleType` (2.77),
+  `PriceRuleStackType` (2.78), `PriceRuleType` (2.79),
+  `RationalNumberType` (2.81) and `TaxRuleType` (2.106)
+  ([#10](https://github.com/aasanchez/ocpp21types/pull/10)).
 - Transaction, metering and event stream datatypes of Part 2, Datatypes:
   `ConstantStreamDataType` (2.28, new in 2.1), `MeterValueType` (2.68),
   `PeriodicEventStreamParamsType` (2.75, new in 2.1), `SampledValueType`

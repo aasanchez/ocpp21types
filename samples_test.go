@@ -1,0 +1,67 @@
+package ocpp21types
+
+import (
+	"slices"
+	"strings"
+	"testing"
+)
+
+// Values that the class tests use for generated fields.
+const (
+	genText        = "A1"
+	genDecimal     = "1.5"
+	genDateTime    = "2026-12-12T10:00:00Z"
+	genInteger     = 2
+	genIntegerText = "2"
+	genBoolText    = "true"
+)
+
+// fieldText returns the text of one field in a String result.
+func fieldText(name, value string) string {
+	return name + ": " + value
+}
+
+// classString returns the String result of a class with the given fields.
+func classString(name string, fields ...string) string {
+	return name + "{" + strings.Join(fields, ", ") + classEnd
+}
+
+// genOneItem is the String text of a list with one item.
+const genOneItem = "[1 item]"
+
+// genTime returns the DateTime of genDateTime.
+func genTime(t *testing.T) DateTime {
+	t.Helper()
+
+	return must[DateTime](t)(NewDateTime(genDateTime))
+}
+
+// genDec returns the Decimal of genDecimal.
+func genDec(t *testing.T) Decimal {
+	t.Helper()
+
+	return must[Decimal](t)(NewDecimal(genDecimal))
+}
+
+// tooMany returns a list of limit+1 copies of the first item of items.
+func tooMany[T any](items []T, limit int) []T {
+	return slices.Repeat(items[firstIndex:oneItem], limit+oneItem)
+}
+
+// requireFieldPrefix fails the test unless err holds at least one
+// *ValidationError and the Field of each starts with prefix.
+func requireFieldPrefix(t *testing.T, err error, prefix string) {
+	t.Helper()
+
+	found := ValidationErrors(err)
+	if len(found) == noItems {
+		t.Fatalf("no ValidationError in %v", err)
+	}
+
+	for index, item := range found {
+		if !strings.HasPrefix(item.Field, prefix) {
+			t.Errorf("error %d: Field = %q, want prefix %q",
+				index, item.Field, prefix)
+		}
+	}
+}
