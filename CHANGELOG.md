@@ -19,6 +19,14 @@ links the pull request.
 
 ### Features
 
+- Security datatypes of Part 2, Datatypes: `AuthorizationData` (2.7),
+  `CertificateHashDataChainType` (2.9, at most 4
+  `childCertificateHashData`), `CertificateHashDataType` (2.10),
+  `CertificateStatusRequestInfoType` (2.11, new in 2.1, 1 to 5 `urls`),
+  `CertificateStatusType` (2.12, new in 2.1) and `OCSPRequestDataType`
+  (2.72, `responderURL` up to 2000 characters). The rule "Required when
+  UpdateType is Full" is left to the message library
+  ([#8](https://github.com/aasanchez/ocpp21types/pull/8)).
 - Device model and provisioning datatypes of Part 2, Datatypes:
   `AddressType` (2.5, new in 2.1), `APNType` (2.6), `ChargingStationType`
   (2.21), `ComponentVariableType` (2.26), `GetVariableDataType` (2.55),
