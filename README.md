@@ -13,8 +13,8 @@ the errata sheet 2026-09. The types teach the spec: each one carries the
 name, the rules and the section of the spec in its godoc.
 
 > **Status:** in development. The module has the primitive datatypes, the
-> core datatypes, the device model and provisioning datatypes and every
-> enumeration, and no release yet. The plan adds the
+> core datatypes, the device model, provisioning and security datatypes
+> and every enumeration, and no release yet. The plan adds the
 > other datatypes in small pull requests; v1.0.0 is the first release.
 
 ## Overview
@@ -198,6 +198,11 @@ OCPP-J library checks them.
 | `AdditionalInfoType` | 2.3 | None |
 | `AddressType` | 2.5 | None |
 | `APNType` | 2.6 | `apnAuthentication` required |
+| `AuthorizationData` | 2.7 | Nested `idToken` and `idTokenInfo` valid |
+| `CertificateHashDataChainType` | 2.9 | `certificateType` required; nested `certificateHashData` valid; at most 4 `childCertificateHashData` items, each valid |
+| `CertificateHashDataType` | 2.10 | `hashAlgorithm` required |
+| `CertificateStatusRequestInfoType` | 2.11 | `source` required; `urls` has 1 to 5 items; nested `certificateHashData` valid |
+| `CertificateStatusType` | 2.12 | `source` and `status` required; nested `certificateHashData` valid |
 | `ChargingStationType` | 2.21 | None |
 | `ComponentType` | 2.25 | `evse`, when set, is a valid `EVSEType` |
 | `ComponentVariableType` | 2.26 | None |
@@ -210,6 +215,7 @@ OCPP-J library checks them.
 | `MessageContentType` | 2.66 | `format` required; `content` 7-bit printable ASCII when `format` is `ASCII` (3.60) |
 | `ModemType` | 2.69 | None |
 | `NetworkConnectionProfileType` | 2.71 | `ocppInterface` and `ocppTransport` required; `ocppVersion`, when set, in its enumeration; `ocppTransport` is not `SOAP` (3.72); `securityProfile` >= 0; nested `vpn` and `apn` valid |
+| `OCSPRequestDataType` | 2.72 | `hashAlgorithm` required |
 | `ReportDataType` | 2.84 | `variableAttribute` has 1 to 4 items, each valid; nested `variableCharacteristics` valid |
 | `SetVariableDataType` | 2.90 | `attributeType`, when set, in its enumeration |
 | `SetVariableResultType` | 2.91 | `attributeStatus` required; `attributeType`, when set, in its enumeration |
@@ -226,6 +232,9 @@ least one item.
 `String()` hides the values of passwords, PINs and keys (`apnPassword`,
 `simPin`, the `password` and `key` of `VPNType`, `basicAuthPassword`), so
 that debugging output does not leak them. The accessors return them.
+
+Rules that depend on a message field are left to the message library, for
+example "Required when UpdateType is Full" (`AuthorizationData`).
 
 Not checked, because the spec describes the value but states no rule a
 type library can check: RFC 5646 language codes, the hexadecimal form of
