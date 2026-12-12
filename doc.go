@@ -6,8 +6,9 @@
 // The package is in development. It holds the primitive datatypes, the
 // errors, the core datatypes (identifiers, components, variables and
 // status), the device model, provisioning, security, transaction, metering
-// and event stream datatypes, and all 110 enumerations. The other
-// datatypes arrive in the next pull requests.
+// and event stream datatypes, the ISO 15118-20 price and power schedule
+// datatypes, and all 110 enumerations. The other datatypes arrive in the
+// next pull requests.
 //
 // # Scope
 //
