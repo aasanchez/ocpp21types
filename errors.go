@@ -418,8 +418,6 @@ func listItemField(field string, index int) string {
 // is nil) or holds a value in the range. Otherwise it returns a
 // [*ValidationError] that wraps [ErrInvalidValue]. ocppType is the field
 // type as the spec writes it, for example "integer, 0 <= val <= 100".
-//
-//nolint:unparam // The datatypes of later sections pass other upper bounds.
 func integerRange(
 	field, ocppType, rule, section string,
 	value *Integer,

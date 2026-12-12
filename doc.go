@@ -5,8 +5,9 @@
 //
 // The package is in development. It holds the primitive datatypes, the
 // errors, the core datatypes (identifiers, components, variables and
-// status), the device model, provisioning and security datatypes, and all
-// 110 enumerations. The other datatypes arrive in the next pull requests.
+// status), the device model, provisioning, security, transaction, metering
+// and event stream datatypes, and all 110 enumerations. The other
+// datatypes arrive in the next pull requests.
 //
 // # Scope
 //
@@ -57,7 +58,9 @@
 // ChargingLimitSourceEnumStringType and ConnectorEnumStringType. Their
 // fields are a [String20], and untyped constants hold the standardized
 // values, for example [IdTokenEnumStringTypeISO14443]. Other values are
-// allowed, so the package does not check the list.
+// allowed, so the package does not check the list. Chapter 7 also lists
+// the standardized values of signingMethod, a [String50], as
+// SigningMethodEnumStringType.
 //
 // The zero value of a class with a required enumeration, such as
 // MessageContentType{}, or with a stricter rule, such as EVSEType{} (id >

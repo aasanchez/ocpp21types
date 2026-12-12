@@ -19,6 +19,19 @@ links the pull request.
 
 ### Features
 
+- Transaction, metering and event stream datatypes of Part 2, Datatypes:
+  `ConstantStreamDataType` (2.28, new in 2.1), `MeterValueType` (2.68),
+  `PeriodicEventStreamParamsType` (2.75, new in 2.1), `SampledValueType`
+  (2.87), `SignedMeterValueType` (2.92, `signedMeterData` up to 32768
+  characters, optional `signingMethod` and `publicKey`),
+  `StreamDataElementType` (2.94, new in 2.1, errata 2026-09 item 2.29),
+  `TransactionLimitType` (2.110, new in 2.1, `maxSoC` 0 to 100),
+  `TransactionType` (2.111, new `operationMode`, `tariffId` and
+  `transactionLimit`) and `UnitOfMeasureType` (2.112)
+  ([#9](https://github.com/aasanchez/ocpp21types/pull/9)).
+- Constants for `SigningMethodEnumStringType` (Part 2 - Appendices, section
+  7.4), the standardized values of `signingMethod`
+  ([#9](https://github.com/aasanchez/ocpp21types/pull/9)).
 - Security datatypes of Part 2, Datatypes: `AuthorizationData` (2.7),
   `CertificateHashDataChainType` (2.9, at most 4
   `childCertificateHashData`), `CertificateHashDataType` (2.10),
