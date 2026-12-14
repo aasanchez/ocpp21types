@@ -65,6 +65,13 @@ func addOptionalBool(text *classText, field string, value *bool) {
 	}
 }
 
+// addOptionalString writes the string field when value is not nil.
+func addOptionalString(text *classText, field string, value *string) {
+	if value != nil {
+		text.add(field, *value)
+	}
+}
+
 // secret writes a field that holds a password, a PIN or a key without its
 // value, so that debugging output does not leak it.
 func (c *classText) secret(field string) {

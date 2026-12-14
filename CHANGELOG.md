@@ -19,6 +19,19 @@ links the pull request.
 
 ### Features
 
+- Tariff and cost datatypes of Part 2, Datatypes, all new in 2.1:
+  `ChargingPeriodType` (2.15), `ClearTariffsResultType` (2.24),
+  `CostDetailsType` (2.30), `CostDimensionType` (2.31), `PriceType`
+  (2.80), `TariffAssignmentType` (2.95), `TariffConditionsFixedType`
+  (2.96), `TariffConditionsType` (2.97), `TariffEnergyPriceType` (2.98),
+  `TariffEnergyType` (2.99), `TariffFixedPriceType` (2.100),
+  `TariffFixedType` (2.101), `TariffTimePriceType` (2.102),
+  `TariffTimeType` (2.103), `TariffType` (2.104), `TaxRateType` (2.105),
+  `TotalCostType` (2.107), `TotalPriceType` (2.108) and `TotalUsageType`
+  (2.109). The time and date fields of the tariff conditions are Go
+  `string` values checked against the regex of the spec, and `PriceType`
+  and `TotalPriceType` need `exclTax` or `inclTax`
+  ([#13](https://github.com/aasanchez/ocpp21types/pull/13)).
 - Charging profile and schedule datatypes of Part 2, Datatypes:
   `ChargingProfileType` (2.17, new `maxOfflineDuration`,
   `invalidAfterOfflineDuration`, `dynUpdateInterval`, `dynUpdateTime` and

@@ -15,8 +15,8 @@ name, the rules and the section of the spec in its godoc.
 > **Status:** in development. The module has the primitive datatypes, the
 > core datatypes, the device model, provisioning, security, transaction,
 > metering, event stream, ISO 15118-20 price and power schedule,
-> charging needs and charging profile datatypes and every enumeration,
-> and no release yet. The plan adds the other datatypes in small pull
+> charging needs, charging profile and tariff datatypes and every
+> enumeration, and no release yet. The plan adds the other datatypes in small pull
 > requests; v1.0.0 is the first release.
 
 ## Overview
@@ -211,6 +211,7 @@ OCPP-J library checks them.
 | `CertificateStatusType` | 2.12 | `source` and `status` required; nested `certificateHashData` valid |
 | `ChargingLimitType` | 2.13 | None; `chargingLimitSource` is a `String20` (Appendices 7.2) |
 | `ChargingNeedsType` | 2.14 | `requestedEnergyTransfer` required; each `availableEnergyTransfer` item, `controlMode` and `mobilityNeedsMode` in their enumerations; nested parameters and `evEnergyOffer` valid |
+| `ChargingPeriodType` | 2.15 | Each `dimensions` item valid |
 | `ChargingProfileCriterionType` | 2.16 | `chargingProfilePurpose`, when set, in its enumeration; `stackLevel` >= 0; at most 4 `chargingLimitSource` items |
 | `ChargingProfileType` | 2.17 | `stackLevel` >= 0; `chargingProfilePurpose` and `chargingProfileKind` required; `recurrencyKind`, when set, in its enumeration; `chargingSchedule` has 1 to 3 items, each valid; more than one schedule only for `TxProfile`; a non-zero `randomizedDelay` only for `TxProfile` and `TxDefaultProfile` |
 | `ChargingSchedulePeriodType` | 2.18 | `numberPhases` 0 to 3; `phaseToUse` 1 to 3 and only with `numberPhases` 1; `dischargeLimit`, `dischargeLimit_L2` and `dischargeLimit_L3` <= 0; `operationMode`, when set, in its enumeration; `v2xFreqWattCurve` and `v2xSignalWattCurve` have 2 to 20 items when used; `v2xFreqWattCurve` present when `operationMode` is `LocalFrequency` |
@@ -218,11 +219,14 @@ OCPP-J library checks them.
 | `ChargingScheduleUpdateType` | 2.20 | `dischargeLimit`, `dischargeLimit_L2` and `dischargeLimit_L3` <= 0 |
 | `ChargingStationType` | 2.21 | None |
 | `ClearChargingProfileType` | 2.22 | `evseId` and `stackLevel` >= 0; `chargingProfilePurpose`, when set, in its enumeration |
+| `ClearTariffsResultType` | 2.24 | `status` required |
 | `ComponentType` | 2.25 | `evse`, when set, is a valid `EVSEType` |
 | `ComponentVariableType` | 2.26 | None |
 | `CompositeScheduleType` | 2.27 | `evseId` >= 0; `chargingRateUnit` required; `chargingSchedulePeriod` has at least one item, each valid; `chargingRateUnit` W when a period has `operationMode` `LocalFrequency` (2.18) |
 | `ConstantStreamDataType` | 2.28 | `id` and `variableMonitoringId` >= 0; nested `params` valid |
 | `ConsumptionCostType` | 2.29 | `cost` has 1 to 3 items, each valid |
+| `CostDetailsType` | 2.30 | Each `chargingPeriods` item valid; nested `totalCost` valid |
+| `CostDimensionType` | 2.31 | `type` required |
 | `CostType` | 2.32 | `costKind` required; `amountMultiplier` -3 to 3 |
 | `CustomDataType` | DataTransfer 1, Part 3 schema | None; custom properties are kept as JSON text |
 | `DCChargingParametersType` | 2.33 | `stateOfCharge`, `fullSoC` and `bulkSoC` 0 to 100 |
@@ -251,6 +255,7 @@ OCPP-J library checks them.
 | `PriceLevelScheduleType` | 2.77 | `priceScheduleId` and `numberOfPriceLevels` >= 0; `priceLevelScheduleEntries` has 1 to 100 items, each valid |
 | `PriceRuleStackType` | 2.78 | `priceRule` has 1 to 8 items, each valid |
 | `PriceRuleType` | 2.79 | `carbonDioxideEmission` >= 0; `renewableGenerationPercentage` 0 to 100 |
+| `PriceType` | 2.80 | `exclTax` or `inclTax` present (class text); at most 5 `taxRates`, each valid |
 | `RationalNumberType` | 2.81 | None |
 | `RelativeTimeIntervalType` | 2.83 | None |
 | `ReportDataType` | 2.84 | `variableAttribute` has 1 to 4 items, each valid; nested `variableCharacteristics` valid |
@@ -262,7 +267,21 @@ OCPP-J library checks them.
 | `SignedMeterValueType` | 2.92 | None |
 | `StatusInfoType` | 2.93 | None |
 | `StreamDataElementType` | 2.94, errata 2.29 | None |
+| `TariffAssignmentType` | 2.95 | `tariffKind` required; each `evseIds` item >= 0 |
+| `TariffConditionsFixedType` | 2.96 | At most 7 `dayOfWeek` items, each in its enumeration; `evseKind`, when set, in its enumeration; `startTimeOfDay` and `endTimeOfDay` match "hh:mm", `validFromDate` and `validToDate` match "yyyy-mm-dd" (spec regex) |
+| `TariffConditionsType` | 2.97 | At most 7 `dayOfWeek` items, each in its enumeration; `evseKind`, when set, in its enumeration; `startTimeOfDay` and `endTimeOfDay` match "hh:mm", `validFromDate` and `validToDate` match "yyyy-mm-dd" (spec regex) |
+| `TariffEnergyPriceType` | 2.98 | Nested `conditions` valid |
+| `TariffEnergyType` | 2.99 | `prices` has at least one item, each valid; at most 5 `taxRates`, each valid |
+| `TariffFixedPriceType` | 2.100 | Nested `conditions` valid |
+| `TariffFixedType` | 2.101 | `prices` has at least one item, each valid; at most 5 `taxRates`, each valid |
+| `TariffTimePriceType` | 2.102 | Nested `conditions` valid |
+| `TariffTimeType` | 2.103 | `prices` has at least one item, each valid; at most 5 `taxRates`, each valid |
+| `TariffType` | 2.104 | At most 10 `description` items, each valid; nested prices and costs valid |
+| `TaxRateType` | 2.105 | `stack` >= 0 |
 | `TaxRuleType` | 2.106 | `taxRuleID` >= 0 |
+| `TotalCostType` | 2.107 | `typeOfCost` required; nested prices and `total` valid |
+| `TotalPriceType` | 2.108 | `exclTax` or `inclTax` present ("Can be absent if inclTax is present") |
+| `TotalUsageType` | 2.109 | None |
 | `TransactionLimitType` | 2.110 | `maxSoC` 0 to 100 |
 | `TransactionType` | 2.111 | `chargingState`, `stoppedReason` and `operationMode`, when set, in their enumerations; nested `transactionLimit` valid |
 | `UnitOfMeasureType` | 2.112 | None |
@@ -291,6 +310,11 @@ rules that depend on the session or on the configuration, such as
 sessions" and the choice of `absolutePriceSchedule` or `priceLevelSchedule`
 (`ChargingScheduleType`), and the `ACPhaseSwitchingSupported` condition on
 `phaseToUse` (`ChargingSchedulePeriodType`).
+
+The time and date fields of `TariffConditionsType` and
+`TariffConditionsFixedType` have the spec type `string` with no length, so
+they are Go `string` values. The package checks them against the regex of
+the spec.
 
 Not checked, because the spec describes the value but states no rule a
 type library can check: RFC 5646 language codes, the hexadecimal form of

@@ -68,3 +68,33 @@ func requireFieldPrefix(t *testing.T, err error, prefix string) {
 
 // testNegativeDecimal is a decimal below zero.
 const testNegativeDecimal = "-1.5"
+
+// testTimeOfDay and testDate are valid local time and date strings of
+// TariffConditionsType (section 2.97).
+const (
+	testTimeOfDay = "08:00"
+	testDate      = "2026-12-24"
+)
+
+// testMessageContentType returns a valid MessageContentType with every
+// required field set.
+func testMessageContentType(t *testing.T) MessageContentType {
+	t.Helper()
+
+	return must[MessageContentType](t)(
+		NewMessageContentType(
+			messageFields(t, MessageFormatEnumTypeUTF8, genText),
+		),
+	)
+}
+
+// testStatusInfoType returns a StatusInfoType with only its reason code.
+func testStatusInfoType(t *testing.T) StatusInfoType {
+	t.Helper()
+
+	return NewStatusInfoType(StatusInfoTypeFields{
+		ReasonCode:     must[String20](t)(NewString20(genText)),
+		AdditionalInfo: nil,
+		CustomData:     nil,
+	})
+}
