@@ -90,6 +90,10 @@ type CompositeScheduleType struct {
 //   - Each item of ChargingSchedulePeriod meets the rules of
 //     [ChargingSchedulePeriodType] (section 2.18). The Field of each error
 //     starts with "chargingSchedulePeriod[i].".
+//   - ChargingRateUnit is W when an item of ChargingSchedulePeriod has
+//     OperationMode LocalFrequency (section 2.18): "chargingRateUnit must be
+//     W for LocalFrequency control". Otherwise the error wraps
+//     [ErrInvalidValue].
 func NewCompositeScheduleType(
 	fields CompositeScheduleTypeFields,
 ) (CompositeScheduleType, error) {
@@ -194,6 +198,7 @@ func (c CompositeScheduleType) validate() error {
 			compositeScheduleChargingSchedulePeriodField,
 			c.chargingSchedulePeriod,
 		),
+		localFrequencyUnit(c.chargingRateUnit, c.chargingSchedulePeriod),
 	)
 }
 

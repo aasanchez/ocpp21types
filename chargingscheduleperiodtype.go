@@ -13,6 +13,12 @@ const (
 	// chargingSchedulePeriodSection is the section of Part 2 that defines
 	// ChargingSchedulePeriodType.
 	chargingSchedulePeriodSection = "Datatypes 2.18"
+	// v2xFreqWattPointTypeName is the spec type of v2xFreqWattCurve.
+	v2xFreqWattPointTypeName = "V2XFreqWattPointType"
+	// localFrequencyUnitRule is the sentence of section 2.18 that ties
+	// operationMode LocalFrequency to the chargingRateUnit of the schedule.
+	localFrequencyUnitRule = "chargingRateUnit must be W for LocalFrequency " +
+		"control"
 	// numberPhasesType is the field type of numberPhases in section 2.18.
 	numberPhasesType = "integer, 0 <= val <= 3"
 	// numberPhasesRange is the range of numberPhases.
@@ -279,6 +285,9 @@ type ChargingSchedulePeriodType struct {
 //   - V2xFreqWattCurve and V2xSignalWattCurve, when used, have at least two
 //     items: "When used it must contain at least two coordinates". One item
 //     wraps [ErrInvalidValue].
+//   - V2xFreqWattCurve is present when OperationMode is LocalFrequency: "Only
+//     required when operationMode = LocalFrequency". Otherwise the error
+//     wraps [ErrEmptyValue].
 func NewChargingSchedulePeriodType(
 	fields ChargingSchedulePeriodTypeFields,
 ) (ChargingSchedulePeriodType, error) {
@@ -544,7 +553,7 @@ func (c ChargingSchedulePeriodType) validate() error {
 		),
 		maxItems(
 			v2xFreqWattCurveField,
-			"V2XFreqWattPointType",
+			v2xFreqWattPointTypeName,
 			v2xFreqWattCurveRule,
 			chargingSchedulePeriodSection,
 			len(c.v2xFreqWattCurve),
@@ -552,10 +561,11 @@ func (c ChargingSchedulePeriodType) validate() error {
 		),
 		curvePoints(
 			v2xFreqWattCurveField,
-			"V2XFreqWattPointType",
+			v2xFreqWattPointTypeName,
 			v2xFreqWattCurveRule,
 			len(c.v2xFreqWattCurve),
 		),
+		checkFreqWattCurve(c.operationMode, len(c.v2xFreqWattCurve)),
 		maxItems(
 			v2xSignalWattCurveField,
 			"V2XSignalWattPointType",
@@ -590,6 +600,49 @@ func checkPhaseToUse(phaseToUse, numberPhases *Integer) error {
 		phaseToUseRule,
 		chargingSchedulePeriodSection,
 	)
+}
+
+// checkFreqWattCurve reports whether v2xFreqWattCurve is present when
+// operationMode is LocalFrequency (section 2.18).
+func checkFreqWattCurve(mode *OperationModeEnumType, count int) error {
+	if count != noLength || mode == nil ||
+		*mode != OperationModeEnumTypeLocalFrequency {
+		return nil
+	}
+
+	return emptyValue(
+		v2xFreqWattCurveField,
+		v2xFreqWattPointTypeName,
+		v2xFreqWattCurveRule,
+		chargingSchedulePeriodSection,
+	)
+}
+
+// localFrequencyUnit reports whether a schedule with a period of
+// operationMode LocalFrequency has chargingRateUnit W (section 2.18). It
+// checks only the valid unit A: requiredEnum reports any other value.
+func localFrequencyUnit(
+	unit ChargingRateUnitEnumType,
+	periods []ChargingSchedulePeriodType,
+) error {
+	if unit != ChargingRateUnitEnumTypeA {
+		return nil
+	}
+
+	for _, period := range periods {
+		mode := period.operationMode
+		if mode != nil && *mode == OperationModeEnumTypeLocalFrequency {
+			return invalidValue(
+				"chargingRateUnit",
+				"ChargingRateUnitEnumType",
+				unit.String(),
+				localFrequencyUnitRule,
+				chargingSchedulePeriodSection,
+			)
+		}
+	}
+
+	return nil
 }
 
 // curvePoints reports whether a curve field that is used holds at least
