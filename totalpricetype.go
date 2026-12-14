@@ -38,7 +38,7 @@ type TotalPriceTypeFields struct {
 // Fields: exclTax (decimal, 0..1), inclTax (decimal, 0..1) and customData
 // ([CustomDataType], 0..1).
 //
-// The zero value TotalPriceType{} is valid.
+// The zero value TotalPriceType{} is not valid.
 //
 // Do not compare two TotalPriceType values with ==: each optional field is a
 // pointer to a private copy. Compare the accessors one by one.

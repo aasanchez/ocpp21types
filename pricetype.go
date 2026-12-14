@@ -53,7 +53,7 @@ type PriceTypeFields struct {
 // Fields: exclTax (decimal, 0..1), inclTax (decimal, 0..1), taxRates
 // ([TaxRateType], 0..5) and customData ([CustomDataType], 0..1).
 //
-// The zero value PriceType{} is valid.
+// The zero value PriceType{} is not valid.
 //
 // PriceType holds a list, so == does not compile for it. Compare the accessors
 // one by one.

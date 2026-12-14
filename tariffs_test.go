@@ -806,6 +806,26 @@ func TestNewTariffType_FixedFeeInvalid(t *testing.T) {
 	requireFieldPrefix(t, err, "fixedFee.")
 }
 
+func TestNewTariffType_MinCostInvalid(t *testing.T) {
+	t.Parallel()
+
+	fields := testTariffTypeFields(t)
+	fields.MinCost = &PriceType{}
+
+	_, err := NewTariffType(fields)
+	requireFieldPrefix(t, err, "minCost.")
+}
+
+func TestNewTariffType_MaxCostInvalid(t *testing.T) {
+	t.Parallel()
+
+	fields := testTariffTypeFields(t)
+	fields.MaxCost = &PriceType{}
+
+	_, err := NewTariffType(fields)
+	requireFieldPrefix(t, err, "maxCost.")
+}
+
 func TestNewTariffType_ReservationTimeInvalid(t *testing.T) {
 	t.Parallel()
 
@@ -1201,6 +1221,76 @@ func TestNewTotalCostType_TypeOfCostInvalid(t *testing.T) {
 
 	_, err := NewTotalCostType(fields)
 	requireFieldErrors(t, err, ErrInvalidValue, genTypeOfCostName)
+}
+
+func TestNewTotalCostType_FixedInvalid(t *testing.T) {
+	t.Parallel()
+
+	fields := testTotalCostTypeFields(t)
+	fields.Fixed = &PriceType{}
+
+	_, err := NewTotalCostType(fields)
+	requireFieldPrefix(t, err, "fixed.")
+}
+
+func TestNewTotalCostType_EnergyInvalid(t *testing.T) {
+	t.Parallel()
+
+	fields := testTotalCostTypeFields(t)
+	fields.Energy = &PriceType{}
+
+	_, err := NewTotalCostType(fields)
+	requireFieldPrefix(t, err, "energy.")
+}
+
+func TestNewTotalCostType_ChargingTimeInvalid(t *testing.T) {
+	t.Parallel()
+
+	fields := testTotalCostTypeFields(t)
+	fields.ChargingTime = &PriceType{}
+
+	_, err := NewTotalCostType(fields)
+	requireFieldPrefix(t, err, "chargingTime.")
+}
+
+func TestNewTotalCostType_IdleTimeInvalid(t *testing.T) {
+	t.Parallel()
+
+	fields := testTotalCostTypeFields(t)
+	fields.IdleTime = &PriceType{}
+
+	_, err := NewTotalCostType(fields)
+	requireFieldPrefix(t, err, "idleTime.")
+}
+
+func TestNewTotalCostType_ReservationTimeInvalid(t *testing.T) {
+	t.Parallel()
+
+	fields := testTotalCostTypeFields(t)
+	fields.ReservationTime = &PriceType{}
+
+	_, err := NewTotalCostType(fields)
+	requireFieldPrefix(t, err, "reservationTime.")
+}
+
+func TestNewTotalCostType_TotalInvalid(t *testing.T) {
+	t.Parallel()
+
+	fields := testTotalCostTypeFields(t)
+	fields.Total = TotalPriceType{}
+
+	_, err := NewTotalCostType(fields)
+	requireFieldPrefix(t, err, "total.")
+}
+
+func TestNewTotalCostType_ReservationFixedInvalid(t *testing.T) {
+	t.Parallel()
+
+	fields := testTotalCostTypeFields(t)
+	fields.ReservationFixed = &PriceType{}
+
+	_, err := NewTotalCostType(fields)
+	requireFieldPrefix(t, err, "reservationFixed.")
 }
 
 // testTotalUsageType returns a valid TotalUsageType with every field set.
