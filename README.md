@@ -14,8 +14,9 @@ name, the rules and the section of the spec in its godoc.
 
 > **Status:** in development. The module has the primitive datatypes, the
 > core datatypes, the device model, provisioning, security, transaction,
-> metering, event stream and ISO 15118-20 price and power schedule
-> datatypes and every enumeration, and no release yet. The plan adds the
+> metering, event stream, ISO 15118-20 price and power schedule and
+> charging needs datatypes and every enumeration, and no release yet. The
+> plan adds the
 > other datatypes in small pull requests; v1.0.0 is the first release.
 
 ## Overview
@@ -198,6 +199,7 @@ OCPP-J library checks them.
 | Spec type | Section | Rules checked besides the field types |
 |---|---|---|
 | `AbsolutePriceScheduleType` | 2.1 | `priceScheduleID` >= 0; `priceRuleStacks` has 1 to 1024 items, each valid; at most 10 `taxRules` and 5 `additionalSelectedServices`, each valid; nested `overstayRuleList` valid |
+| `ACChargingParametersType` | 2.2 | None |
 | `AdditionalInfoType` | 2.3 | None |
 | `AdditionalSelectedServicesType` | 2.4 | None |
 | `AddressType` | 2.5 | None |
@@ -207,11 +209,17 @@ OCPP-J library checks them.
 | `CertificateHashDataType` | 2.10 | `hashAlgorithm` required |
 | `CertificateStatusRequestInfoType` | 2.11 | `source` required; `urls` has 1 to 5 items; nested `certificateHashData` valid |
 | `CertificateStatusType` | 2.12 | `source` and `status` required; nested `certificateHashData` valid |
+| `ChargingLimitType` | 2.13 | None; `chargingLimitSource` is a `String20` (Appendices 7.2) |
+| `ChargingNeedsType` | 2.14 | `requestedEnergyTransfer` required; each `availableEnergyTransfer` item, `controlMode` and `mobilityNeedsMode` in their enumerations; nested parameters and `evEnergyOffer` valid |
+| `ChargingProfileCriterionType` | 2.16 | `chargingProfilePurpose`, when set, in its enumeration; `stackLevel` >= 0; at most 4 `chargingLimitSource` items |
 | `ChargingStationType` | 2.21 | None |
+| `ClearChargingProfileType` | 2.22 | `evseId` and `stackLevel` >= 0; `chargingProfilePurpose`, when set, in its enumeration |
 | `ComponentType` | 2.25 | `evse`, when set, is a valid `EVSEType` |
 | `ComponentVariableType` | 2.26 | None |
 | `ConstantStreamDataType` | 2.28 | `id` and `variableMonitoringId` >= 0; nested `params` valid |
 | `CustomDataType` | DataTransfer 1, Part 3 schema | None; custom properties are kept as JSON text |
+| `DCChargingParametersType` | 2.33 | `stateOfCharge`, `fullSoC` and `bulkSoC` 0 to 100 |
+| `DERChargingParametersType` | 2.34 | Each item of `evSupportedDERControl` and `evIslandingDetectionMethod` in its enumeration; every decimal field >= 0 (section note) |
 | `EVAbsolutePriceScheduleEntryType` | 2.40 | `evPriceRule` has 1 to 8 items |
 | `EVAbsolutePriceScheduleType` | 2.41 | `evAbsolutePriceScheduleEntries` has 1 to 1024 items, each valid |
 | `EVEnergyOfferType` | 2.42 | Nested `evPowerSchedule` and `evAbsolutePriceSchedule` valid |
@@ -247,6 +255,7 @@ OCPP-J library checks them.
 | `TransactionLimitType` | 2.110 | `maxSoC` 0 to 100 |
 | `TransactionType` | 2.111 | `chargingState`, `stoppedReason` and `operationMode`, when set, in their enumerations; nested `transactionLimit` valid |
 | `UnitOfMeasureType` | 2.112 | None |
+| `V2XChargingParametersType` | 2.113 | `targetSoC` 0 to 100; every decimal field >= 0 except the five energy requests (class text) |
 | `VariableAttributeType` | 2.116 | `value` present unless `mutability` is `WriteOnly` |
 | `VariableCharacteristicsType` | 2.117 | `dataType` required; `maxElements` >= 1; `valuesList` present when `dataType` is `OptionList`, `MemberList` or `SequenceList` |
 | `VariableType` | 2.119 | None |
@@ -261,7 +270,11 @@ least one item.
 that debugging output does not leak them. The accessors return them.
 
 Rules that depend on a message field are left to the message library, for
-example "Required when UpdateType is Full" (`AuthorizationData`).
+example "Required when UpdateType is Full" (`AuthorizationData`). So are
+rules that depend on the session or on the configuration, such as
+`evMaxPower` "Required for DC charging" (`DCChargingParametersType`) and
+the `ChargingProfileEntries.maxLimit` bound on `chargingProfileId`
+(`ChargingProfileCriterionType`).
 
 Not checked, because the spec describes the value but states no rule a
 type library can check: RFC 5646 language codes, the hexadecimal form of

@@ -65,3 +65,6 @@ func requireFieldPrefix(t *testing.T, err error, prefix string) {
 		}
 	}
 }
+
+// testNegativeDecimal is a decimal below zero.
+const testNegativeDecimal = "-1.5"

@@ -92,7 +92,8 @@ the code.
 - Accessors and `*Fields` fields copy the spec field name with
   the first letter in upper case: `idToken` becomes `IdToken`,
   `groupIdToken` becomes `GroupIdToken`, `transactionId` becomes
-  `TransactionId`, `evseId` becomes `EvseId`.
+  `TransactionId`, `evseId` becomes `EvseId`. Go names have no underscore,
+  so a spec name such as `maxChargePower_L2` becomes `MaxChargePowerL2`.
 - `Value()` returns the value in its spec type. A primitive spec type returns
   a Go value: `string` for a string type, `int32` for `Integer`, `time.Time`
   for `DateTime`. On a class, `Value()` exists only for a spec field named

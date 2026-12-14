@@ -456,3 +456,33 @@ func nonNegativeItems(field, section string, list []Integer) error {
 
 	return errors.Join(errs...)
 }
+
+// decimalField is an optional decimal field and its spec name, for
+// nonNegativeDecimals.
+type decimalField struct {
+	name  string
+	value *Decimal
+}
+
+// nonNegativeDecimals checks optional decimal fields that the text of a
+// class sets to zero or more. It returns, joined in order, a
+// [*ValidationError] that wraps [ErrInvalidValue] for each field that is
+// set and below zero.
+func nonNegativeDecimals(rule, section string, fields ...decimalField) error {
+	errs := make([]error, noLength, len(fields))
+
+	for _, field := range fields {
+		if field.value != nil &&
+			strings.HasPrefix(field.value.value, decimalMinus) {
+			errs = append(errs, invalidValue(
+				field.name,
+				decimalType,
+				field.value.String(),
+				rule,
+				section,
+			))
+		}
+	}
+
+	return errors.Join(errs...)
+}
