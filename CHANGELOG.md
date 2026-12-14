@@ -19,6 +19,18 @@ links the pull request.
 
 ### Features
 
+- Charging needs datatypes of Part 2, Datatypes: `ACChargingParametersType`
+  (2.2, decimal fields), `ChargingLimitType` (2.13, `chargingLimitSource`
+  is a `String20`, new `isLocalGeneration`), `ChargingNeedsType` (2.14,
+  new `availableEnergyTransfer`, `controlMode`, `mobilityNeedsMode`,
+  `v2xChargingParameters`, `evEnergyOffer` and `derChargingParameters`),
+  `ChargingProfileCriterionType` (2.16, `chargingLimitSource` holds 0 to 4
+  `String20` items), `ClearChargingProfileType` (2.22),
+  `DCChargingParametersType` (2.33, decimal fields),
+  `DERChargingParametersType` (2.34, new in 2.1) and
+  `V2XChargingParametersType` (2.113, new in 2.1). The decimal fields of
+  the last two are checked to be zero or more, as their spec text says
+  ([#11](https://github.com/aasanchez/ocpp21types/pull/11)).
 - ISO 15118-20 price and power schedule datatypes of Part 2, Datatypes,
   all new in 2.1: `AbsolutePriceScheduleType` (2.1),
   `AdditionalSelectedServicesType` (2.4),

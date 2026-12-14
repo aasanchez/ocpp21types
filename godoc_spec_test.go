@@ -336,6 +336,10 @@ func isAccessor(funcDecl *ast.FuncDecl, classes map[string]bool) bool {
 		funcDecl.Name.Name != "String" && classes[receiverName(funcDecl)]
 }
 
+// phaseSuffix matches the phase suffix of a field name, such as the L2 of
+// maxChargePowerL2.
+var phaseSuffix = regexp.MustCompile(`(L[1-3])$`)
+
 // TestGodoc_AccessorsFollowOnePattern checks that the godoc of every field
 // accessor of a class starts "X returns [a copy of] x (section N)", where x
 // is the spec field name. An accessor that returns a pointer or a slice
@@ -361,7 +365,10 @@ func checkAccessorDoc(t *testing.T, funcDecl *ast.FuncDecl) {
 
 	name := funcDecl.Name.Name
 	method := receiverName(funcDecl) + "." + name
-	field := strings.ToLower(name[:oneItem]) + name[oneItem:]
+	// A spec name such as maxChargePower_L2 drops its underscore in Go.
+	field := phaseSuffix.ReplaceAllString(
+		strings.ToLower(name[:oneItem])+name[oneItem:], "_?$1",
+	)
 	doc := oneLine(funcDecl.Doc.Text())
 	lead := regexp.MustCompile(
 		"^" + name + ` returns (a copy of )?(the spec field )?` +
