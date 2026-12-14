@@ -14,10 +14,10 @@ name, the rules and the section of the spec in its godoc.
 
 > **Status:** in development. The module has the primitive datatypes, the
 > core datatypes, the device model, provisioning, security, transaction,
-> metering, event stream, ISO 15118-20 price and power schedule and
-> charging needs datatypes and every enumeration, and no release yet. The
-> plan adds the
-> other datatypes in small pull requests; v1.0.0 is the first release.
+> metering, event stream, ISO 15118-20 price and power schedule,
+> charging needs and charging profile datatypes and every enumeration,
+> and no release yet. The plan adds the other datatypes in small pull
+> requests; v1.0.0 is the first release.
 
 ## Overview
 
@@ -212,11 +212,18 @@ OCPP-J library checks them.
 | `ChargingLimitType` | 2.13 | None; `chargingLimitSource` is a `String20` (Appendices 7.2) |
 | `ChargingNeedsType` | 2.14 | `requestedEnergyTransfer` required; each `availableEnergyTransfer` item, `controlMode` and `mobilityNeedsMode` in their enumerations; nested parameters and `evEnergyOffer` valid |
 | `ChargingProfileCriterionType` | 2.16 | `chargingProfilePurpose`, when set, in its enumeration; `stackLevel` >= 0; at most 4 `chargingLimitSource` items |
+| `ChargingProfileType` | 2.17 | `stackLevel` >= 0; `chargingProfilePurpose` and `chargingProfileKind` required; `recurrencyKind`, when set, in its enumeration; `chargingSchedule` has 1 to 3 items, each valid; more than one schedule only for `TxProfile`; a non-zero `randomizedDelay` only for `TxProfile` and `TxDefaultProfile` |
+| `ChargingSchedulePeriodType` | 2.18 | `numberPhases` 0 to 3; `phaseToUse` 1 to 3 and only with `numberPhases` 1; `dischargeLimit`, `dischargeLimit_L2` and `dischargeLimit_L3` <= 0; `operationMode`, when set, in its enumeration; `v2xFreqWattCurve` and `v2xSignalWattCurve` have 2 to 20 items when used |
+| `ChargingScheduleType` | 2.19 | `chargingRateUnit` required; `signatureId` and `randomizedDelay` >= 0; `chargingSchedulePeriod` has 1 to 1024 items, each valid; nested `salesTariff`, `absolutePriceSchedule` and `priceLevelSchedule` valid |
+| `ChargingScheduleUpdateType` | 2.20 | `dischargeLimit`, `dischargeLimit_L2` and `dischargeLimit_L3` <= 0 |
 | `ChargingStationType` | 2.21 | None |
 | `ClearChargingProfileType` | 2.22 | `evseId` and `stackLevel` >= 0; `chargingProfilePurpose`, when set, in its enumeration |
 | `ComponentType` | 2.25 | `evse`, when set, is a valid `EVSEType` |
 | `ComponentVariableType` | 2.26 | None |
+| `CompositeScheduleType` | 2.27 | `evseId` >= 0; `chargingRateUnit` required; `chargingSchedulePeriod` has at least one item, each valid |
 | `ConstantStreamDataType` | 2.28 | `id` and `variableMonitoringId` >= 0; nested `params` valid |
+| `ConsumptionCostType` | 2.29 | `cost` has 1 to 3 items, each valid |
+| `CostType` | 2.32 | `costKind` required |
 | `CustomDataType` | DataTransfer 1, Part 3 schema | None; custom properties are kept as JSON text |
 | `DCChargingParametersType` | 2.33 | `stateOfCharge`, `fullSoC` and `bulkSoC` 0 to 100 |
 | `DERChargingParametersType` | 2.34 | Each item of `evSupportedDERControl` and `evIslandingDetectionMethod` in its enumeration; every decimal field >= 0 (section note) |
@@ -231,6 +238,7 @@ OCPP-J library checks them.
 | `GetVariableResultType` | 2.56 | `attributeStatus` required; `attributeValue` present when `attributeStatus` is `Accepted` |
 | `IdTokenInfoType` | 2.60 | `status` required; `chargingPriority` -9 to 9; each `evseId` >= 0; `language2` only with `language1` and different from it; nested `groupIdToken` and `personalMessage` valid |
 | `IdTokenType` | 2.61 | `idToken` empty when `type` is `NoAuthorization` (Appendices 7.1) |
+| `LimitAtSoCType` | 2.62 | `soc` 0 to 100 |
 | `MessageContentType` | 2.66 | `format` required; `content` 7-bit printable ASCII when `format` is `ASCII` (3.60) |
 | `MeterValueType` | 2.68 | At least one `sampledValue` item, each valid |
 | `ModemType` | 2.69 | None |
@@ -244,7 +252,10 @@ OCPP-J library checks them.
 | `PriceRuleStackType` | 2.78 | `priceRule` has 1 to 8 items, each valid |
 | `PriceRuleType` | 2.79 | `carbonDioxideEmission` >= 0; `renewableGenerationPercentage` 0 to 100 |
 | `RationalNumberType` | 2.81 | None |
+| `RelativeTimeIntervalType` | 2.83 | None |
 | `ReportDataType` | 2.84 | `variableAttribute` has 1 to 4 items, each valid; nested `variableCharacteristics` valid |
+| `SalesTariffEntryType` | 2.85 | `ePriceLevel` >= 0; at most 3 `consumptionCost` items, each valid |
+| `SalesTariffType` | 2.86 | `id` and `numEPriceLevels` >= 0; `salesTariffEntry` has 1 to 1024 items, each valid |
 | `SampledValueType` | 2.87 | `measurand`, `context`, `phase` and `location`, when set, in their enumerations |
 | `SetVariableDataType` | 2.90 | `attributeType`, when set, in its enumeration |
 | `SetVariableResultType` | 2.91 | `attributeStatus` required; `attributeType`, when set, in its enumeration |
@@ -256,6 +267,8 @@ OCPP-J library checks them.
 | `TransactionType` | 2.111 | `chargingState`, `stoppedReason` and `operationMode`, when set, in their enumerations; nested `transactionLimit` valid |
 | `UnitOfMeasureType` | 2.112 | None |
 | `V2XChargingParametersType` | 2.113 | `targetSoC` 0 to 100; every decimal field >= 0 except the five energy requests (class text) |
+| `V2XFreqWattPointType` | 2.114 | None |
+| `V2XSignalWattPointType` | 2.115 | None |
 | `VariableAttributeType` | 2.116 | `value` present unless `mutability` is `WriteOnly` |
 | `VariableCharacteristicsType` | 2.117 | `dataType` required; `maxElements` >= 1; `valuesList` present when `dataType` is `OptionList`, `MemberList` or `SequenceList` |
 | `VariableType` | 2.119 | None |
@@ -272,9 +285,12 @@ that debugging output does not leak them. The accessors return them.
 Rules that depend on a message field are left to the message library, for
 example "Required when UpdateType is Full" (`AuthorizationData`). So are
 rules that depend on the session or on the configuration, such as
-`evMaxPower` "Required for DC charging" (`DCChargingParametersType`) and
-the `ChargingProfileEntries.maxLimit` bound on `chargingProfileId`
-(`ChargingProfileCriterionType`).
+`evMaxPower` "Required for DC charging" (`DCChargingParametersType`), the
+`ChargingProfileEntries.maxLimit` bound on `chargingProfileId`
+(`ChargingProfileCriterionType`), `salesTariff` "Only used in ISO 15118-2
+sessions" and the choice of `absolutePriceSchedule` or `priceLevelSchedule`
+(`ChargingScheduleType`), and the `ACPhaseSwitchingSupported` condition on
+`phaseToUse` (`ChargingSchedulePeriodType`).
 
 Not checked, because the spec describes the value but states no rule a
 type library can check: RFC 5646 language codes, the hexadecimal form of

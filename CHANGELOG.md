@@ -19,6 +19,27 @@ links the pull request.
 
 ### Features
 
+- Charging profile and schedule datatypes of Part 2, Datatypes:
+  `ChargingProfileType` (2.17, new `maxOfflineDuration`,
+  `invalidAfterOfflineDuration`, `dynUpdateInterval`, `dynUpdateTime` and
+  `priceScheduleSignature`; 1 to 3 schedules),
+  `ChargingSchedulePeriodType` (2.18, new limits per phase, discharge
+  limits, setpoints, `operationMode` and V2X curves),
+  `ChargingScheduleType` (2.19, new `powerTolerance`, `signatureId`,
+  `digestValue`, `useLocalTime`, `randomizedDelay`,
+  `absolutePriceSchedule`, `priceLevelSchedule` and `limitAtSoC`),
+  `ChargingScheduleUpdateType` (2.20, new in 2.1), `CompositeScheduleType`
+  (2.27), `ConsumptionCostType` (2.29), `CostType` (2.32),
+  `LimitAtSoCType` (2.62, new in 2.1), `RelativeTimeIntervalType` (2.83),
+  `SalesTariffEntryType` (2.85), `SalesTariffType` (2.86),
+  `V2XFreqWattPointType` (2.114, new in 2.1) and `V2XSignalWattPointType`
+  (2.115, new in 2.1). Rules from the spec text are checked: `phaseToUse`
+  1 to 3 only with `numberPhases` 1, V2X curves with at least two points,
+  more than one schedule only for `TxProfile`, a non-zero
+  `randomizedDelay` only for `TxProfile` and `TxDefaultProfile`, and
+  discharge limits <= 0. The 2.0.1 "one digit fraction" rule on `limit`
+  is gone in 2.1 and is not checked
+  ([#12](https://github.com/aasanchez/ocpp21types/pull/12)).
 - Charging needs datatypes of Part 2, Datatypes: `ACChargingParametersType`
   (2.2, decimal fields), `ChargingLimitType` (2.13, `chargingLimitSource`
   is a `String20`, new `isLocalGeneration`), `ChargingNeedsType` (2.14,

@@ -3,6 +3,7 @@ package ocpp21types
 import (
 	"errors"
 	"math"
+	"math/big"
 	"strconv"
 	"strings"
 )
@@ -485,4 +486,48 @@ func nonNegativeDecimals(rule, section string, fields ...decimalField) error {
 	}
 
 	return errors.Join(errs...)
+}
+
+const (
+	// nonPositiveDecimalType is the spec type of a decimal field that is
+	// zero or less.
+	nonPositiveDecimalType = "decimal, val <= 0"
+	// nonPositiveRule is the range of a field of type "decimal, val <= 0".
+	nonPositiveRule = "val <= 0"
+	// ratLess and ratGreater are results of the Cmp method of big.Rat.
+	ratLess    = -1
+	ratGreater = 1
+)
+
+// decimalRange checks an optional decimal field whose spec type gives it a
+// range, from low to high. An empty low or high means that the range has
+// no bound on that side. It returns nil when the field is absent (value is
+// nil) or holds a value in the range. Otherwise it returns a
+// [*ValidationError] that wraps [ErrInvalidValue].
+//
+//nolint:unparam // Datatypes 2.8 adds the range "0 <= val <= 100".
+func decimalRange(
+	field, ocppType, rule, section string,
+	value *Decimal,
+	low, high string,
+) error {
+	if value == nil {
+		return nil
+	}
+
+	number, _ := new(big.Rat).SetString(value.String())
+	if (low == "" || number.Cmp(ratOf(low)) != ratLess) &&
+		(high == "" || number.Cmp(ratOf(high)) != ratGreater) {
+		return nil
+	}
+
+	return invalidValue(field, ocppType, value.String(), rule, section)
+}
+
+// ratOf returns the exact value of the decimal text bound, a constant of
+// this package.
+func ratOf(bound string) *big.Rat {
+	number, _ := new(big.Rat).SetString(bound)
+
+	return number
 }
