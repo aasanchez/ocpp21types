@@ -213,17 +213,17 @@ OCPP-J library checks them.
 | `ChargingNeedsType` | 2.14 | `requestedEnergyTransfer` required; each `availableEnergyTransfer` item, `controlMode` and `mobilityNeedsMode` in their enumerations; nested parameters and `evEnergyOffer` valid |
 | `ChargingProfileCriterionType` | 2.16 | `chargingProfilePurpose`, when set, in its enumeration; `stackLevel` >= 0; at most 4 `chargingLimitSource` items |
 | `ChargingProfileType` | 2.17 | `stackLevel` >= 0; `chargingProfilePurpose` and `chargingProfileKind` required; `recurrencyKind`, when set, in its enumeration; `chargingSchedule` has 1 to 3 items, each valid; more than one schedule only for `TxProfile`; a non-zero `randomizedDelay` only for `TxProfile` and `TxDefaultProfile` |
-| `ChargingSchedulePeriodType` | 2.18 | `numberPhases` 0 to 3; `phaseToUse` 1 to 3 and only with `numberPhases` 1; `dischargeLimit`, `dischargeLimit_L2` and `dischargeLimit_L3` <= 0; `operationMode`, when set, in its enumeration; `v2xFreqWattCurve` and `v2xSignalWattCurve` have 2 to 20 items when used |
-| `ChargingScheduleType` | 2.19 | `chargingRateUnit` required; `signatureId` and `randomizedDelay` >= 0; `chargingSchedulePeriod` has 1 to 1024 items, each valid; nested `salesTariff`, `absolutePriceSchedule` and `priceLevelSchedule` valid |
+| `ChargingSchedulePeriodType` | 2.18 | `numberPhases` 0 to 3; `phaseToUse` 1 to 3 and only with `numberPhases` 1; `dischargeLimit`, `dischargeLimit_L2` and `dischargeLimit_L3` <= 0; `operationMode`, when set, in its enumeration; `v2xFreqWattCurve` and `v2xSignalWattCurve` have 2 to 20 items when used; `v2xFreqWattCurve` present when `operationMode` is `LocalFrequency` |
+| `ChargingScheduleType` | 2.19 | `chargingRateUnit` required; `signatureId` and `randomizedDelay` >= 0; `chargingSchedulePeriod` has 1 to 1024 items, each valid; `chargingRateUnit` W when a period has `operationMode` `LocalFrequency` (2.18); nested `salesTariff`, `absolutePriceSchedule` and `priceLevelSchedule` valid |
 | `ChargingScheduleUpdateType` | 2.20 | `dischargeLimit`, `dischargeLimit_L2` and `dischargeLimit_L3` <= 0 |
 | `ChargingStationType` | 2.21 | None |
 | `ClearChargingProfileType` | 2.22 | `evseId` and `stackLevel` >= 0; `chargingProfilePurpose`, when set, in its enumeration |
 | `ComponentType` | 2.25 | `evse`, when set, is a valid `EVSEType` |
 | `ComponentVariableType` | 2.26 | None |
-| `CompositeScheduleType` | 2.27 | `evseId` >= 0; `chargingRateUnit` required; `chargingSchedulePeriod` has at least one item, each valid |
+| `CompositeScheduleType` | 2.27 | `evseId` >= 0; `chargingRateUnit` required; `chargingSchedulePeriod` has at least one item, each valid; `chargingRateUnit` W when a period has `operationMode` `LocalFrequency` (2.18) |
 | `ConstantStreamDataType` | 2.28 | `id` and `variableMonitoringId` >= 0; nested `params` valid |
 | `ConsumptionCostType` | 2.29 | `cost` has 1 to 3 items, each valid |
-| `CostType` | 2.32 | `costKind` required |
+| `CostType` | 2.32 | `costKind` required; `amountMultiplier` -3 to 3 |
 | `CustomDataType` | DataTransfer 1, Part 3 schema | None; custom properties are kept as JSON text |
 | `DCChargingParametersType` | 2.33 | `stateOfCharge`, `fullSoC` and `bulkSoC` 0 to 100 |
 | `DERChargingParametersType` | 2.34 | Each item of `evSupportedDERControl` and `evIslandingDetectionMethod` in its enumeration; every decimal field >= 0 (section note) |

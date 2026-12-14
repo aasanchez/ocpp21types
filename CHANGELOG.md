@@ -35,7 +35,8 @@ links the pull request.
   `V2XFreqWattPointType` (2.114, new in 2.1) and `V2XSignalWattPointType`
   (2.115, new in 2.1). Rules from the spec text are checked: `phaseToUse`
   1 to 3 only with `numberPhases` 1, V2X curves with at least two points,
-  more than one schedule only for `TxProfile`, a non-zero
+  `v2xFreqWattCurve` and `chargingRateUnit` W for `LocalFrequency`,
+  `amountMultiplier` -3 to 3, more than one schedule only for `TxProfile`, a non-zero
   `randomizedDelay` only for `TxProfile` and `TxDefaultProfile`, and
   discharge limits <= 0. The 2.0.1 "one digit fraction" rule on `limit`
   is gone in 2.1 and is not checked

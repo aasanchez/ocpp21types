@@ -183,6 +183,10 @@ type ChargingScheduleType struct {
 //   - Each item of ChargingSchedulePeriod meets the rules of
 //     [ChargingSchedulePeriodType] (section 2.18). The Field of each error
 //     starts with "chargingSchedulePeriod[i].".
+//   - ChargingRateUnit is W when an item of ChargingSchedulePeriod has
+//     OperationMode LocalFrequency (section 2.18): "chargingRateUnit must be
+//     W for LocalFrequency control". Otherwise the error wraps
+//     [ErrInvalidValue].
 //   - AbsolutePriceSchedule, when set, meets the rules of
 //     [AbsolutePriceScheduleType] (section 2.1). The Field of its error starts
 //     with "absolutePriceSchedule.".
@@ -380,6 +384,7 @@ func (c ChargingScheduleType) validate() error {
 		optionalClass("salesTariff", c.salesTariff),
 		c.checkChargingSchedulePeriodCount(),
 		classItems(chargingSchedulePeriodField, c.chargingSchedulePeriod),
+		localFrequencyUnit(c.chargingRateUnit, c.chargingSchedulePeriod),
 		optionalClass("absolutePriceSchedule", c.absolutePriceSchedule),
 		optionalClass("priceLevelSchedule", c.priceLevelSchedule),
 		optionalClass("limitAtSoC", c.limitAtSoC),

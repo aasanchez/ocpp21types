@@ -1456,3 +1456,104 @@ func testScheduleWithoutDelay(t *testing.T) ChargingScheduleType {
 
 	return must[ChargingScheduleType](t)(NewChargingScheduleType(fields))
 }
+
+// testBelowMultiplier and testAboveMultiplier are just out of the range of
+// amountMultiplier (section 2.32).
+const (
+	testBelowMultiplier = minAmountMultiplier - 1
+	testAboveMultiplier = maxAmountMultiplier + 1
+)
+
+func TestNewCostType_AmountMultiplierRange(t *testing.T) {
+	t.Parallel()
+
+	for _, multiplier := range []int{
+		testBelowMultiplier, testAboveMultiplier,
+	} {
+		fields := testCostTypeFields(t)
+		fields.AmountMultiplier = new(mustInteger(t, multiplier))
+
+		_, err := NewCostType(fields)
+		requireFieldErrors(t, err, ErrInvalidValue, "amountMultiplier")
+	}
+}
+
+func TestNewCostType_AmountMultiplierBounds(t *testing.T) {
+	t.Parallel()
+
+	for _, multiplier := range []int{
+		minAmountMultiplier, maxAmountMultiplier,
+	} {
+		fields := testCostTypeFields(t)
+		fields.AmountMultiplier = new(mustInteger(t, multiplier))
+
+		_, err := NewCostType(fields)
+		if err != nil {
+			t.Errorf(errUnexpectedFmt, err)
+		}
+	}
+}
+
+// testLocalFrequencyPeriod returns a valid ChargingSchedulePeriodType with
+// operationMode LocalFrequency.
+func testLocalFrequencyPeriod(t *testing.T) ChargingSchedulePeriodType {
+	t.Helper()
+
+	fields := testChargingSchedulePeriodTypeFields(t)
+	fields.OperationMode = new(OperationModeEnumTypeLocalFrequency)
+
+	return must[ChargingSchedulePeriodType](t)(
+		NewChargingSchedulePeriodType(fields),
+	)
+}
+
+func TestNewChargingSchedulePeriodType_LocalFrequencyNeedsCurve(
+	t *testing.T,
+) {
+	t.Parallel()
+
+	fields := testChargingSchedulePeriodTypeFields(t)
+	fields.OperationMode = new(OperationModeEnumTypeLocalFrequency)
+	fields.V2xFreqWattCurve = nil
+
+	_, err := NewChargingSchedulePeriodType(fields)
+	requireFieldErrors(t, err, ErrEmptyValue, v2xFreqWattCurveField)
+}
+
+func TestNewChargingScheduleType_LocalFrequencyNeedsWatts(t *testing.T) {
+	t.Parallel()
+
+	fields := testChargingScheduleTypeFields(t)
+	fields.ChargingSchedulePeriod = append(
+		fields.ChargingSchedulePeriod, testLocalFrequencyPeriod(t),
+	)
+
+	_, err := NewChargingScheduleType(fields)
+	if err != nil {
+		t.Errorf(errUnexpectedFmt, err)
+	}
+
+	fields.ChargingRateUnit = ChargingRateUnitEnumTypeA
+
+	_, err = NewChargingScheduleType(fields)
+	requireFieldErrors(t, err, ErrInvalidValue, genChargingRateUnitName)
+}
+
+func TestNewCompositeScheduleType_LocalFrequencyNeedsWatts(t *testing.T) {
+	t.Parallel()
+
+	fields := testCompositeScheduleTypeFields(t)
+	fields.ChargingRateUnit = ChargingRateUnitEnumTypeA
+
+	_, err := NewCompositeScheduleType(fields)
+	if err != nil {
+		t.Errorf(errUnexpectedFmt, err)
+	}
+
+	fields.ChargingSchedulePeriod = []ChargingSchedulePeriodType{
+		testLocalFrequencyPeriod(t),
+	}
+
+	_, err = NewCompositeScheduleType(fields)
+	requireFieldErrors(t, err, ErrInvalidValue, genChargingRateUnitName)
+}

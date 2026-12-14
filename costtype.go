@@ -1,6 +1,9 @@
 package ocpp21types
 
-import "fmt"
+import (
+	"errors"
+	"fmt"
+)
 
 // Compile-time interface verification.
 var _ fmt.Stringer = (*CostType)(nil)
@@ -8,6 +11,15 @@ var _ fmt.Stringer = (*CostType)(nil)
 const (
 	// costSection is the section of Part 2 that defines CostType.
 	costSection = "Datatypes 2.32"
+	// amountMultiplierRule is the description of amountMultiplier in
+	// section 2.32.
+	amountMultiplierRule = "Optional. Values: -3..3, The amountMultiplier " +
+		"defines the exponent to base 10 (dec). The final value is " +
+		"determined by: amount * 10 ^ amountMultiplier"
+	// minAmountMultiplier and maxAmountMultiplier are the range of
+	// amountMultiplier (section 2.32).
+	minAmountMultiplier = -3
+	maxAmountMultiplier = 3
 	// costKindRule is the description of costKind in section 2.32.
 	costKindRule = "Required. The kind of cost referred to in the message " +
 		"element amount"
@@ -58,6 +70,8 @@ type CostType struct {
 //   - CostKind is "Required" and is a [CostKindEnumType] value (sections 2.32
 //     and 3.27). An empty value wraps [ErrEmptyValue]; any other value wraps
 //     [ErrInvalidValue].
+//   - AmountMultiplier, when set, is -3 to 3 (section 2.32): "Values: -3..3".
+//     Any other value wraps [ErrInvalidValue].
 func NewCostType(
 	fields CostTypeFields,
 ) (CostType, error) {
@@ -118,12 +132,23 @@ func (c CostType) String() string {
 // of the sections of its fields. It returns nil for every value from
 // [NewCostType]. validate never panics.
 func (c CostType) validate() error {
-	return requiredEnum(
-		"costKind",
-		"CostKindEnumType",
-		c.costKind,
-		costKindRule,
-		costSection,
-		"Enumerations 3.27",
+	return errors.Join(
+		requiredEnum(
+			"costKind",
+			"CostKindEnumType",
+			c.costKind,
+			costKindRule,
+			costSection,
+			"Enumerations 3.27",
+		),
+		integerRange(
+			"amountMultiplier",
+			integerType,
+			amountMultiplierRule,
+			costSection,
+			c.amountMultiplier,
+			minAmountMultiplier,
+			maxAmountMultiplier,
+		),
 	)
 }
