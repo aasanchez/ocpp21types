@@ -7,8 +7,9 @@
 // errors, the core datatypes (identifiers, components, variables and
 // status), the device model, provisioning, security, transaction, metering
 // and event stream datatypes, the ISO 15118-20 price and power schedule
-// datatypes, the charging needs and charging profile datatypes, and all
-// 110 enumerations. The other datatypes arrive in the next pull requests.
+// datatypes, the charging needs, charging profile and tariff datatypes,
+// and all 110 enumerations. The other datatypes arrive in the next pull
+// requests.
 //
 // # Scope
 //

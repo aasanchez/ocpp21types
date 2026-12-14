@@ -4,6 +4,7 @@ import (
 	"errors"
 	"math"
 	"math/big"
+	"regexp"
 	"strconv"
 	"strings"
 )
@@ -530,4 +531,64 @@ func ratOf(bound string) *big.Rat {
 	number, _ := new(big.Rat).SetString(bound)
 
 	return number
+}
+
+// plainStringType is the spec type of the plain string fields that hold a
+// local time of day or date (sections 2.96 and 2.97).
+const plainStringType = "string"
+
+var (
+	// timeOfDayPattern is the regex of startTimeOfDay (sections 2.96 and
+	// 2.97), anchored to the whole value.
+	timeOfDayPattern = regexp.MustCompile(`^([0-1][0-9]|2[0-3]):[0-5][0-9]$`)
+	// datePattern is the regex of validFromDate (sections 2.96 and 2.97),
+	// anchored to the whole value.
+	datePattern = regexp.MustCompile(
+		`^([12][0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$`,
+	)
+)
+
+// localTimeOfDay checks an optional string field that holds a local time
+// of day "hh:mm" in 24h format. It returns a [*ValidationError] that wraps
+// [ErrEmptyValue] for an empty value and [ErrInvalidValue] for a value that
+// does not match the regex of the spec.
+func localTimeOfDay(field, rule, section string, value *string) error {
+	return matchString(field, rule, section, value, timeOfDayPattern)
+}
+
+// localDate checks an optional string field that holds a local full date
+// "yyyy-mm-dd". It returns a [*ValidationError] that wraps [ErrEmptyValue]
+// for an empty value and [ErrInvalidValue] for a value that does not match
+// the regex of the spec.
+func localDate(field, rule, section string, value *string) error {
+	return matchString(field, rule, section, value, datePattern)
+}
+
+// matchString checks an optional string field against pattern.
+func matchString(
+	field, rule, section string,
+	value *string,
+	pattern *regexp.Regexp,
+) error {
+	switch {
+	case value == nil:
+		return nil
+	case *value == "":
+		return emptyValue(field, plainStringType, rule, section)
+	case pattern.MatchString(*value):
+		return nil
+	default:
+		return invalidValue(field, plainStringType, *value, rule, section)
+	}
+}
+
+// taxPresent checks that a price has exclTax or inclTax, or both. When both
+// are absent, it returns a [*ValidationError] that wraps [ErrEmptyValue]
+// with the Field "exclTax".
+func taxPresent(rule, section string, exclTax, inclTax *Decimal) error {
+	if exclTax != nil || inclTax != nil {
+		return nil
+	}
+
+	return emptyValue("exclTax", decimalType, rule, section)
 }
