@@ -185,4 +185,13 @@ links the pull request.
   changelog and the package overview in doc.go
   ([#2](https://github.com/aasanchez/ocpp21types/pull/2)).
 
+### Tests
+
+- Schema conformance tests check every enumeration and every class against
+  the 181 official JSON schemas of Part 3 (2025-01-23), copied into
+  `testdata/schemas/`: the enumeration values, the field names, the Go type
+  of each field, optional fields as pointers, and the cardinality and bounds
+  that each field godoc states. They found no difference
+  ([#16](https://github.com/aasanchez/ocpp21types/pull/16)).
+
 [Unreleased]: https://github.com/aasanchez/ocpp21types/commits/main

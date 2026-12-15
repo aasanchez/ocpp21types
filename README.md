@@ -14,8 +14,9 @@ name, the rules and the section of the spec in its godoc.
 
 > **Status:** in development. The module has every datatype (the 121
 > classes of Part 2, Datatypes, and the primitive datatypes) and every
-> enumeration, and no release yet. The plan adds schema conformance tests,
-> fuzz and benchmark suites, then v1.0.0, the first release.
+> enumeration, checked against the official JSON schemas, and no release
+> yet. The plan adds fuzz and benchmark suites, then v1.0.0, the first
+> release.
 
 ## Overview
 
@@ -529,6 +530,20 @@ suites need a build tag, so a plain `go test ./...` leaves them out:
 
 CI runs the race detector on every pull request and compiles the fuzz and
 benchmark suites. The Weekly workflow runs all of them.
+
+The unit tests include schema conformance tests
+(`schema_conformance_test.go`). They read the 181 official JSON schemas
+of OCPP 2.1 from `testdata/schemas` (the 2025-01-23 files, copied
+unchanged) and check that:
+
+- each definition says the same in the schema and in the package;
+- the package has the same 110 enumerations, with the same values;
+- the package has the same 122 classes, with the same fields, Go types,
+  cardinality and string lengths.
+
+The schemas name Edition 1. The package follows the text of Edition 2. The
+tests found no difference between the two for the datatypes and
+enumerations.
 
 ### CI
 
