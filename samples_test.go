@@ -105,3 +105,36 @@ func genIdentifier36(t *testing.T) IdentifierString36 {
 
 	return must[IdentifierString36](t)(NewIdentifierString36(genText))
 }
+
+// overPercentText is a decimal just above the range "0 <= val <= 100".
+const overPercentText = "100.5"
+
+// testComponentType returns the ComponentType named EVSE.
+func testComponentType(t *testing.T) ComponentType {
+	t.Helper()
+
+	return testComponent(t)
+}
+
+// testVariableType returns the VariableType named Power.
+func testVariableType(t *testing.T) VariableType {
+	t.Helper()
+
+	return testVariable(t)
+}
+
+// testPeriodicEventStreamParamsType returns a PeriodicEventStreamParamsType
+// with every field set.
+func testPeriodicEventStreamParamsType(
+	t *testing.T,
+) PeriodicEventStreamParamsType {
+	t.Helper()
+
+	return must[PeriodicEventStreamParamsType](t)(
+		NewPeriodicEventStreamParamsType(PeriodicEventStreamParamsTypeFields{
+			Interval:   new(mustInteger(t, genInteger)),
+			Values:     new(mustInteger(t, genInteger)),
+			CustomData: nil,
+		}),
+	)
+}

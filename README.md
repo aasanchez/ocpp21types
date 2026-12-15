@@ -12,12 +12,10 @@ Charge Point Protocol (OCPP) 2.1** specification, Edition 2, Part 2, with
 the errata sheet 2026-09. The types teach the spec: each one carries the
 name, the rules and the section of the spec in its godoc.
 
-> **Status:** in development. The module has the primitive datatypes, the core
-> datatypes, the device model, provisioning, security, transaction, metering,
-> event stream, ISO 15118-20 price and power schedule, charging needs, charging
-> profile, tariff and DER control datatypes and every enumeration, and no
-> release yet. The plan adds the other datatypes in small pull requests; v1.0.0
-> is the first release.
+> **Status:** in development. The module has every datatype (the 121
+> classes of Part 2, Datatypes, and the primitive datatypes) and every
+> enumeration, and no release yet. The plan adds schema conformance tests,
+> fuzz and benchmark suites, then v1.0.0, the first release.
 
 ## Overview
 
@@ -205,6 +203,7 @@ OCPP-J library checks them.
 | `AddressType` | 2.5 | None |
 | `APNType` | 2.6 | `apnAuthentication` required |
 | `AuthorizationData` | 2.7 | Nested `idToken` and `idTokenInfo` valid |
+| `BatteryDataType` | 2.8 | `evseId` >= 0; `soC` and `soH` 0 to 100 |
 | `CertificateHashDataChainType` | 2.9 | `certificateType` required; nested `certificateHashData` valid; at most 4 `childCertificateHashData` items, each valid |
 | `CertificateHashDataType` | 2.10 | `hashAlgorithm` required |
 | `CertificateStatusRequestInfoType` | 2.11 | `source` required; `urls` has 1 to 5 items; nested `certificateHashData` valid |
@@ -219,6 +218,7 @@ OCPP-J library checks them.
 | `ChargingScheduleUpdateType` | 2.20 | `dischargeLimit`, `dischargeLimit_L2` and `dischargeLimit_L3` <= 0 |
 | `ChargingStationType` | 2.21 | None |
 | `ClearChargingProfileType` | 2.22 | `evseId` and `stackLevel` >= 0; `chargingProfilePurpose`, when set, in its enumeration |
+| `ClearMonitoringResultType` | 2.23 | `status` required; `id` >= 0 |
 | `ClearTariffsResultType` | 2.24 | `status` required |
 | `ComponentType` | 2.25 | `evse`, when set, is a valid `EVSEType` |
 | `ComponentVariableType` | 2.26 | None |
@@ -239,10 +239,12 @@ OCPP-J library checks them.
 | `EVAbsolutePriceScheduleEntryType` | 2.40 | `evPriceRule` has 1 to 8 items |
 | `EVAbsolutePriceScheduleType` | 2.41 | `evAbsolutePriceScheduleEntries` has 1 to 1024 items, each valid |
 | `EVEnergyOfferType` | 2.42 | Nested `evPowerSchedule` and `evAbsolutePriceSchedule` valid |
+| `EventDataType` | 2.43 | `eventId`, `cause`, `variableMonitoringId` and `severity` >= 0; `trigger` and `eventNotificationType` required |
 | `EVPowerScheduleEntryType` | 2.44 | None |
 | `EVPowerScheduleType` | 2.45 | `evPowerScheduleEntries` has 1 to 1024 items |
 | `EVPriceRuleType` | 2.46 | None |
 | `EVSEType` | 2.47 | `id` > 0; `connectorId` >= 0 |
+| `FirmwareType` | 2.48 | None |
 | `FixedPFGetType` | 2.49 | Nested `fixedPF` valid |
 | `FixedPFType` | 2.50 | `priority` >= 0; `displacement` 0 to 1 ("as value between 0..1") |
 | `FixedVarGetType` | 2.51 | Nested `fixedVar` valid |
@@ -259,9 +261,12 @@ OCPP-J library checks them.
 | `LimitAtSoCType` | 2.62 | `soc` 0 to 100 |
 | `LimitMaxDischargeGetType` | 2.63 | Nested `limitMaxDischarge` valid |
 | `LimitMaxDischargeType` | 2.64 | `priority` >= 0; `pctMaxDischargePower` 0 to 100; nested `powerMonitoringMustTrip` valid |
+| `LogParametersType` | 2.65 | None |
 | `MessageContentType` | 2.66 | `format` required; `content` 7-bit printable ASCII when `format` is `ASCII` (3.60) |
+| `MessageInfoType` | 2.67 | `id` >= 0; `priority` required; `state`, when set, in its enumeration; nested `message` valid; at most 4 `messageExtra` items, each valid |
 | `MeterValueType` | 2.68 | At least one `sampledValue` item, each valid |
 | `ModemType` | 2.69 | None |
+| `MonitoringDataType` | 2.70 | `variableMonitoring` has at least one item, each valid |
 | `NetworkConnectionProfileType` | 2.71 | `ocppInterface` and `ocppTransport` required; `ocppVersion`, when set, in its enumeration; `ocppTransport` is not `SOAP` (3.72); `securityProfile` >= 0; nested `vpn` and `apn` valid |
 | `OCSPRequestDataType` | 2.72 | `hashAlgorithm` required |
 | `OverstayRuleListType` | 2.73 | `overstayRule` has 1 to 5 items |
@@ -279,6 +284,8 @@ OCPP-J library checks them.
 | `SalesTariffEntryType` | 2.85 | `ePriceLevel` >= 0; at most 3 `consumptionCost` items, each valid |
 | `SalesTariffType` | 2.86 | `id` and `numEPriceLevels` >= 0; `salesTariffEntry` has 1 to 1024 items, each valid |
 | `SampledValueType` | 2.87 | `measurand`, `context`, `phase` and `location`, when set, in their enumerations |
+| `SetMonitoringDataType` | 2.88 | `id` >= 0; `type` required; `severity` 0 to 9; nested `periodicEventStream` valid |
+| `SetMonitoringResultType` | 2.89 | `id` >= 0 and set only when `status` is `Accepted`; `status` and `type` required; `severity` 0 to 9 |
 | `SetVariableDataType` | 2.90 | `attributeType`, when set, in its enumeration |
 | `SetVariableResultType` | 2.91 | `attributeStatus` required; `attributeType`, when set, in its enumeration |
 | `SignedMeterValueType` | 2.92 | None |
@@ -307,6 +314,7 @@ OCPP-J library checks them.
 | `V2XSignalWattPointType` | 2.115 | None |
 | `VariableAttributeType` | 2.116 | `value` present unless `mutability` is `WriteOnly` |
 | `VariableCharacteristicsType` | 2.117 | `dataType` required; `maxElements` >= 1; `valuesList` present when `dataType` is `OptionList`, `MemberList` or `SequenceList` |
+| `VariableMonitoringType` | 2.118 | `id` >= 0; `type` and `eventNotificationType` required; `severity` 0 to 9 |
 | `VariableType` | 2.119 | None |
 | `VoltageParamsType` | 2.120 | `powerDuringCessation`, when set, in its enumeration; `hv10MinMeanValue` and `hv10MinMeanTripDelay` both present or both absent |
 | `VPNType` | 2.121 | `type` required |

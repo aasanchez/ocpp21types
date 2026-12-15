@@ -19,6 +19,18 @@ links the pull request.
 
 ### Features
 
+- Monitoring, firmware, log, display message and battery datatypes of
+  Part 2, Datatypes: `BatteryDataType` (2.8, new in 2.1),
+  `ClearMonitoringResultType` (2.23), `EventDataType` (2.43, new
+  `severity`), `FirmwareType` (2.48), `LogParametersType` (2.65),
+  `MessageInfoType` (2.67, new `messageExtra`), `MonitoringDataType`
+  (2.70), `SetMonitoringDataType` (2.88, new `periodicEventStream`),
+  `SetMonitoringResultType` (2.89) and `VariableMonitoringType` (2.118,
+  new `eventNotificationType`). `severity` is checked to be 0 to 9 where
+  the spec says "The severity range is 0-9", and a `SetMonitoringResultType`
+  has an `id` only when its `status` is `Accepted`. With this change the
+  module has all 121 datatypes
+  ([#15](https://github.com/aasanchez/ocpp21types/pull/15)).
 - DER control datatypes of Part 2, Datatypes, all new in 2.1:
   `DERCurveGetType` (2.35), `DERCurvePointsType` (2.36), `DERCurveType`
   (2.37), `EnterServiceGetType` (2.38), `EnterServiceType` (2.39),
