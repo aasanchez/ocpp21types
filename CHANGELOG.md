@@ -194,4 +194,12 @@ links the pull request.
   that each field godoc states. They found no difference
   ([#16](https://github.com/aasanchez/ocpp21types/pull/16)).
 
+- Fuzz tests (`tests_fuzz`, build tag `fuzz`) for every string and
+  identifierString type, `Equal`, `NewInteger`, `NewDecimal`,
+  `NewDateTime`, the 110 `Parse<Type>` functions and the rules of
+  `ChargingSchedulePeriodType`, `VariableMonitoringType` and
+  `DCChargingParametersType`; benchmarks (`tests_benchmark`, build tag
+  `bench`) of the primitives and the largest classes
+  ([#17](https://github.com/aasanchez/ocpp21types/pull/17)).
+
 [Unreleased]: https://github.com/aasanchez/ocpp21types/commits/main

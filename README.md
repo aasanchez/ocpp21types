@@ -14,9 +14,8 @@ name, the rules and the section of the spec in its godoc.
 
 > **Status:** in development. The module has every datatype (the 121
 > classes of Part 2, Datatypes, and the primitive datatypes) and every
-> enumeration, checked against the official JSON schemas, and no release
-> yet. The plan adds fuzz and benchmark suites, then v1.0.0, the first
-> release.
+> enumeration, checked against the official JSON schemas, with fuzz and
+> benchmark suites, and no release yet. v1.0.0 will be the first release.
 
 ## Overview
 
@@ -523,8 +522,22 @@ make pkgsite        # Local documentation server on port 8080
 `go test ./...` runs the unit tests and the example tests. The opt-in
 suites need a build tag, so a plain `go test ./...` leaves them out:
 
-- Fuzz tests: `./tests_fuzz`, build tag `fuzz` (`make test-fuzz`).
-- Benchmarks: `./tests_benchmark`, build tag `bench` (`make test-bench`).
+- Fuzz tests: `./tests_fuzz`, build tag `fuzz` (`make test-fuzz`). They
+  check each constructor that reads text or a number against an
+  independent rule: every `String<N>` (valid UTF-8, at most N characters),
+  every `IdentifierString<N>` (the identifierString character set, at most
+  N characters) and its case-insensitive `Equal`, `NewInteger` (32-bit
+  range), `NewDecimal` (decimal notation), `NewDateTime` (RFC 3339 with at
+  most 3 fraction digits) and every `Parse<Type>` function of the 110
+  enumerations. Three class fuzzers check the rules of
+  `ChargingSchedulePeriodType` (`numberPhases`, `phaseToUse`,
+  `dischargeLimit`), `VariableMonitoringType` (`severity`) and
+  `DCChargingParametersType` (state of charge). On an error, every
+  constructor must return the zero value and only `ErrEmptyValue` or
+  `ErrInvalidValue`.
+- Benchmarks: `./tests_benchmark`, build tag `bench` (`make test-bench`):
+  the primitive constructors, `Equal`, `String`, a `Parse<Type>` function
+  and the constructors of the largest classes.
 - Race: `make test-race` runs every test with the race detector. The package
   has no race suite of its own, because its values are immutable.
 
