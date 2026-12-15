@@ -12,12 +12,12 @@ Charge Point Protocol (OCPP) 2.1** specification, Edition 2, Part 2, with
 the errata sheet 2026-09. The types teach the spec: each one carries the
 name, the rules and the section of the spec in its godoc.
 
-> **Status:** in development. The module has the primitive datatypes, the
-> core datatypes, the device model, provisioning, security, transaction,
-> metering, event stream, ISO 15118-20 price and power schedule,
-> charging needs, charging profile and tariff datatypes and every
-> enumeration, and no release yet. The plan adds the other datatypes in small pull
-> requests; v1.0.0 is the first release.
+> **Status:** in development. The module has the primitive datatypes, the core
+> datatypes, the device model, provisioning, security, transaction, metering,
+> event stream, ISO 15118-20 price and power schedule, charging needs, charging
+> profile, tariff and DER control datatypes and every enumeration, and no
+> release yet. The plan adds the other datatypes in small pull requests; v1.0.0
+> is the first release.
 
 ## Overview
 
@@ -231,6 +231,11 @@ OCPP-J library checks them.
 | `CustomDataType` | DataTransfer 1, Part 3 schema | None; custom properties are kept as JSON text |
 | `DCChargingParametersType` | 2.33 | `stateOfCharge`, `fullSoC` and `bulkSoC` 0 to 100 |
 | `DERChargingParametersType` | 2.34 | Each item of `evSupportedDERControl` and `evIslandingDetectionMethod` in its enumeration; every decimal field >= 0 (section note) |
+| `DERCurveGetType` | 2.35 | `curveType` required; nested `curve` valid; `curve` has `startTime` and `duration` unless `isDefault` (2.37: "Only absent when default is true") |
+| `DERCurvePointsType` | 2.36 | None |
+| `DERCurveType` | 2.37 | `priority` >= 0; `yUnit` required; nested `voltageParams` valid; `curveData` has 1 to 10 items |
+| `EnterServiceGetType` | 2.38 | Nested `enterService` valid |
+| `EnterServiceType` | 2.39 | `priority` >= 0 |
 | `EVAbsolutePriceScheduleEntryType` | 2.40 | `evPriceRule` has 1 to 8 items |
 | `EVAbsolutePriceScheduleType` | 2.41 | `evAbsolutePriceScheduleEntries` has 1 to 1024 items, each valid |
 | `EVEnergyOfferType` | 2.42 | Nested `evPowerSchedule` and `evAbsolutePriceSchedule` valid |
@@ -238,11 +243,22 @@ OCPP-J library checks them.
 | `EVPowerScheduleType` | 2.45 | `evPowerScheduleEntries` has 1 to 1024 items |
 | `EVPriceRuleType` | 2.46 | None |
 | `EVSEType` | 2.47 | `id` > 0; `connectorId` >= 0 |
+| `FixedPFGetType` | 2.49 | Nested `fixedPF` valid |
+| `FixedPFType` | 2.50 | `priority` >= 0; `displacement` 0 to 1 ("as value between 0..1") |
+| `FixedVarGetType` | 2.51 | Nested `fixedVar` valid |
+| `FixedVarType` | 2.52 | `priority` >= 0; `unit` required; `setpoint` -100 to 100 ("signed percentage") |
+| `FreqDroopGetType` | 2.53 | Nested `freqDroop` valid |
+| `FreqDroopType` | 2.54 | `priority` >= 0 |
 | `GetVariableDataType` | 2.55 | `attributeType`, when set, in its enumeration |
 | `GetVariableResultType` | 2.56 | `attributeStatus` required; `attributeValue` present when `attributeStatus` is `Accepted` |
+| `GradientGetType` | 2.57 | Nested `gradient` valid |
+| `GradientType` | 2.58 | `priority` >= 0; `gradient` and `softGradient` 0 to 100 (errata 2026-09, item 2.27) |
+| `HysteresisType` | 2.59 | None |
 | `IdTokenInfoType` | 2.60 | `status` required; `chargingPriority` -9 to 9; each `evseId` >= 0; `language2` only with `language1` and different from it; nested `groupIdToken` and `personalMessage` valid |
 | `IdTokenType` | 2.61 | `idToken` empty when `type` is `NoAuthorization` (Appendices 7.1) |
 | `LimitAtSoCType` | 2.62 | `soc` 0 to 100 |
+| `LimitMaxDischargeGetType` | 2.63 | Nested `limitMaxDischarge` valid |
+| `LimitMaxDischargeType` | 2.64 | `priority` >= 0; `pctMaxDischargePower` 0 to 100; nested `powerMonitoringMustTrip` valid |
 | `MessageContentType` | 2.66 | `format` required; `content` 7-bit printable ASCII when `format` is `ASCII` (3.60) |
 | `MeterValueType` | 2.68 | At least one `sampledValue` item, each valid |
 | `ModemType` | 2.69 | None |
@@ -257,6 +273,7 @@ OCPP-J library checks them.
 | `PriceRuleType` | 2.79 | `carbonDioxideEmission` >= 0; `renewableGenerationPercentage` 0 to 100 |
 | `PriceType` | 2.80 | `exclTax` or `inclTax` present (class text); at most 5 `taxRates`, each valid |
 | `RationalNumberType` | 2.81 | None |
+| `ReactivePowerParamsType` | 2.82 | None |
 | `RelativeTimeIntervalType` | 2.83 | None |
 | `ReportDataType` | 2.84 | `variableAttribute` has 1 to 4 items, each valid; nested `variableCharacteristics` valid |
 | `SalesTariffEntryType` | 2.85 | `ePriceLevel` >= 0; at most 3 `consumptionCost` items, each valid |
@@ -291,6 +308,7 @@ OCPP-J library checks them.
 | `VariableAttributeType` | 2.116 | `value` present unless `mutability` is `WriteOnly` |
 | `VariableCharacteristicsType` | 2.117 | `dataType` required; `maxElements` >= 1; `valuesList` present when `dataType` is `OptionList`, `MemberList` or `SequenceList` |
 | `VariableType` | 2.119 | None |
+| `VoltageParamsType` | 2.120 | `powerDuringCessation`, when set, in its enumeration; `hv10MinMeanValue` and `hv10MinMeanTripDelay` both present or both absent |
 | `VPNType` | 2.121 | `type` required |
 
 Every class has an optional `CustomData` field. An empty optional list is

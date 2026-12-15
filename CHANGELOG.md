@@ -19,6 +19,20 @@ links the pull request.
 
 ### Features
 
+- DER control datatypes of Part 2, Datatypes, all new in 2.1:
+  `DERCurveGetType` (2.35), `DERCurvePointsType` (2.36), `DERCurveType`
+  (2.37), `EnterServiceGetType` (2.38), `EnterServiceType` (2.39),
+  `FixedPFGetType` (2.49), `FixedPFType` (2.50), `FixedVarGetType`
+  (2.51), `FixedVarType` (2.52), `FreqDroopGetType` (2.53),
+  `FreqDroopType` (2.54), `GradientGetType` (2.57), `GradientType` (2.58,
+  errata 2026-09, item 2.27), `HysteresisType` (2.59),
+  `LimitMaxDischargeGetType` (2.63), `LimitMaxDischargeType` (2.64),
+  `ReactivePowerParamsType` (2.82) and `VoltageParamsType` (2.120). Ranges
+  from the field text are checked: `displacement` 0 to 1, `setpoint` -100
+  to 100, `gradient`, `softGradient` and `pctMaxDischargePower` 0 to 100.
+  A curve that is not a default needs `startTime` and `duration`, and the
+  two 10 min mean voltage fields come together
+  ([#14](https://github.com/aasanchez/ocpp21types/pull/14)).
 - Tariff and cost datatypes of Part 2, Datatypes, all new in 2.1:
   `ChargingPeriodType` (2.15), `ClearTariffsResultType` (2.24),
   `CostDetailsType` (2.30), `CostDimensionType` (2.31), `PriceType`

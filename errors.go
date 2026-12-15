@@ -495,6 +495,13 @@ const (
 	nonPositiveDecimalType = "decimal, val <= 0"
 	// nonPositiveRule is the range of a field of type "decimal, val <= 0".
 	nonPositiveRule = "val <= 0"
+	// maxPowerFactorText is the highest power factor, cos(phi) (section
+	// 2.50).
+	maxPowerFactorText = "1"
+	// maxPercentText and minSignedPercentText are the bounds of a percentage
+	// and of a signed percentage.
+	maxPercentText       = "100"
+	minSignedPercentText = "-100"
 	// ratLess and ratGreater are results of the Cmp method of big.Rat.
 	ratLess    = -1
 	ratGreater = 1
@@ -505,8 +512,6 @@ const (
 // no bound on that side. It returns nil when the field is absent (value is
 // nil) or holds a value in the range. Otherwise it returns a
 // [*ValidationError] that wraps [ErrInvalidValue].
-//
-//nolint:unparam // Datatypes 2.8 adds the range "0 <= val <= 100".
 func decimalRange(
 	field, ocppType, rule, section string,
 	value *Decimal,
