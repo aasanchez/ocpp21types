@@ -98,3 +98,10 @@ func testStatusInfoType(t *testing.T) StatusInfoType {
 		CustomData:     nil,
 	})
 }
+
+// genIdentifier36 returns genText as an IdentifierString36.
+func genIdentifier36(t *testing.T) IdentifierString36 {
+	t.Helper()
+
+	return must[IdentifierString36](t)(NewIdentifierString36(genText))
+}
