@@ -495,12 +495,21 @@ const (
 	nonPositiveDecimalType = "decimal, val <= 0"
 	// nonPositiveRule is the range of a field of type "decimal, val <= 0".
 	nonPositiveRule = "val <= 0"
+	// severityRule is the start of the description of severity in sections
+	// 2.88, 2.89 and 2.118, up to its range.
+	severityRule = "Required. The severity that will be assigned to an " +
+		"event that is triggered by this monitor. The severity range is " +
+		"0-9, with 0 as the highest and 9 as the lowest severity level."
+	// maxSeverity is the lowest severity level, the top of the range 0-9.
+	maxSeverity = 9
 	// maxPowerFactorText is the highest power factor, cos(phi) (section
 	// 2.50).
 	maxPowerFactorText = "1"
 	// maxPercentText and minSignedPercentText are the bounds of a percentage
 	// and of a signed percentage.
-	maxPercentText       = "100"
+	maxPercentText = "100"
+	// percentDecimalType is the spec type of a decimal percentage field.
+	percentDecimalType   = "decimal, 0 <= val <= 100"
 	minSignedPercentText = "-100"
 	// ratLess and ratGreater are results of the Cmp method of big.Rat.
 	ratLess    = -1
