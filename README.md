@@ -12,14 +12,14 @@ Charge Point Protocol (OCPP) 2.1** specification, Edition 2, Part 2, with
 the errata sheet 2026-09. The types teach the spec: each one carries the
 name, the rules and the section of the spec in its godoc.
 
-> **Status:** in development. The module has every datatype (the 121
-> classes of Part 2, Datatypes, and the primitive datatypes) and every
-> enumeration, checked against the official JSON schemas, with fuzz and
-> benchmark suites, and no release yet. v1.0.0 will be the first release.
+> **Status:** Stable - v1.0.0. The module has the primitive datatypes, all
+> 121 datatypes and all 110 enumerations of Part 2, checked against the
+> official JSON schemas of Part 3. [CHANGELOG.md](CHANGELOG.md) lists each
+> change.
 
 ## Overview
 
-`ocpp21types` will hold the datatypes of OCPP 2.1 Part 2 and their rules,
+`ocpp21types` holds the datatypes of OCPP 2.1 Part 2 and their rules,
 such as `IdTokenType`, `ChargingProfileType` and `MeterValueType`, every
 enumeration, such as `ConnectorStatusEnumType`, and the primitive datatypes,
 such as `string[n]`, `identifierString`, `integer`, `decimal` and
@@ -58,7 +58,7 @@ go get github.com/aasanchez/ocpp21types
 ## Versioning
 
 The exported API follows [Semantic Versioning](https://semver.org/). v1.0.0
-will be the first stable release. The module path has no major-version
+is the first stable release. The module path has no major-version
 suffix: it stays `github.com/aasanchez/ocpp21types`.
 
 ## Usage
