@@ -5,8 +5,8 @@
 //
 // The package is in development. It holds the primitive datatypes, the
 // errors, all 121 datatypes and all 110 enumerations, checked against the
-// official JSON schemas. The fuzz and benchmark suites arrive before the
-// first release.
+// official JSON schemas and by fuzz tests. v1.0.0 will be the first
+// release.
 //
 // # Scope
 //
