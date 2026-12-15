@@ -4,8 +4,9 @@
 // for them.
 //
 // The package is in development. It holds the primitive datatypes, the
-// errors, all 121 datatypes and all 110 enumerations. Schema conformance
-// tests and the fuzz and benchmark suites arrive before the first release.
+// errors, all 121 datatypes and all 110 enumerations, checked against the
+// official JSON schemas. The fuzz and benchmark suites arrive before the
+// first release.
 //
 // # Scope
 //
