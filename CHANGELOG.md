@@ -1,7 +1,7 @@
 # Changelog
 
 This file lists the changes in each release of `ocpp21types`. The version
-numbers follow [Semantic Versioning](https://semver.org/). v1.0.0 will be the
+numbers follow [Semantic Versioning](https://semver.org/). v1.0.0 is the
 first release. The module path has no major-version suffix: it stays
 `github.com/aasanchez/ocpp21types`.
 
@@ -16,6 +16,14 @@ type or function, says what changed, cites the OCPP 2.1 Edition 2 section and
 links the pull request.
 
 ## [Unreleased]
+
+## [1.0.0] - 2026-12-19
+
+The first stable release. It holds the primitive datatypes, all 121
+datatypes and all 110 enumerations of OCPP 2.1 Edition 2, Part 2, with the
+errata sheet 2026-09, and the rules that Part 2 states for them. Tests check
+every type against the official JSON schemas of Part 3, and fuzz tests
+check every constructor that reads text or a number.
 
 ### Features
 
@@ -202,4 +210,5 @@ links the pull request.
   `bench`) of the primitives and the largest classes
   ([#17](https://github.com/aasanchez/ocpp21types/pull/17)).
 
-[Unreleased]: https://github.com/aasanchez/ocpp21types/commits/main
+[Unreleased]: https://github.com/aasanchez/ocpp21types/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/aasanchez/ocpp21types/releases/tag/v1.0.0
