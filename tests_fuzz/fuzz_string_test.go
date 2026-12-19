@@ -28,15 +28,21 @@ const (
 	string100Length   = 100
 	string128Length   = 128
 	string160Length   = 160
+	string200Length   = 200
 	string255Length   = 255
 	string256Length   = 256
 	string500Length   = 500
+	string512Length   = 512
 	string800Length   = 800
 	string1000Length  = 1000
 	string1024Length  = 1024
 	string2000Length  = 2000
 	string2500Length  = 2500
 	string5500Length  = 5500
+	string10000Length = 10000
+	string11000Length = 11000
+	string17000Length = 17000
+	string18000Length = 18000
 	string32768Length = 32768
 )
 
@@ -118,6 +124,10 @@ func FuzzString160(f *testing.F) {
 	fuzzString(f, string160Length, types.NewString160)
 }
 
+func FuzzString200(f *testing.F) {
+	fuzzString(f, string200Length, types.NewString200)
+}
+
 func FuzzString255(f *testing.F) {
 	fuzzString(f, string255Length, types.NewString255)
 }
@@ -128,6 +138,10 @@ func FuzzString256(f *testing.F) {
 
 func FuzzString500(f *testing.F) {
 	fuzzString(f, string500Length, types.NewString500)
+}
+
+func FuzzString512(f *testing.F) {
+	fuzzString(f, string512Length, types.NewString512)
 }
 
 func FuzzString800(f *testing.F) {
@@ -152,6 +166,22 @@ func FuzzString2500(f *testing.F) {
 
 func FuzzString5500(f *testing.F) {
 	fuzzString(f, string5500Length, types.NewString5500)
+}
+
+func FuzzString10000(f *testing.F) {
+	fuzzString(f, string10000Length, types.NewString10000)
+}
+
+func FuzzString11000(f *testing.F) {
+	fuzzString(f, string11000Length, types.NewString11000)
+}
+
+func FuzzString17000(f *testing.F) {
+	fuzzString(f, string17000Length, types.NewString17000)
+}
+
+func FuzzString18000(f *testing.F) {
+	fuzzString(f, string18000Length, types.NewString18000)
 }
 
 func FuzzString32768(f *testing.F) {

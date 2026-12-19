@@ -178,8 +178,8 @@ The design is the one of `ocpp16types` v1.0.1:
 
 | Spec type | Go type | Rules checked |
 |---|---|---|
-| `string[0..n]` | `String3`, `String8`, `String16`, `String20`, `String25`, `String32`, `String48`, `String50`, `String60`, `String64`, `String80`, `String88`, `String100`, `String128`, `String160`, `String255`, `String256`, `String500`, `String800`, `String1000`, `String1024`, `String2000`, `String2500`, `String5500`, `String32768` | Valid UTF-8; at most n characters |
-| `identifierString[0..n]` | `IdentifierString6`, `IdentifierString20`, `IdentifierString36`, `IdentifierString40`, `IdentifierString50`, `IdentifierString128`, `IdentifierString255` | Only `a-z`, `A-Z`, `0-9`, `*-_=:+\|@.`; at most n characters; case-insensitive `Equal` |
+| `string[0..n]` | `String3`, `String8`, `String16`, `String20`, `String25`, `String32`, `String48`, `String50`, `String60`, `String64`, `String80`, `String88`, `String100`, `String128`, `String160`, `String200`, `String255`, `String256`, `String500`, `String512`, `String800`, `String1000`, `String1024`, `String2000`, `String2500`, `String5500`, `String10000`, `String11000`, `String17000`, `String18000`, `String32768` | Valid UTF-8; at most n characters |
+| `identifierString[0..n]` | `IdentifierString6`, `IdentifierString20`, `IdentifierString32`, `IdentifierString36`, `IdentifierString40`, `IdentifierString50`, `IdentifierString128`, `IdentifierString255` | Only `a-z`, `A-Z`, `0-9`, `*-_=:+\|@.`; at most n characters; case-insensitive `Equal` |
 | `integer` | `Integer` | 32 bit (31 bit resolution, 1 sign bit) |
 | `decimal` | `Decimal` | Decimal notation; exact value |
 | `dateTime` | `DateTime` | RFC 3339; at most 3 decimal places (Generic, section 3.1) |
