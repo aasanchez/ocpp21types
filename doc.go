@@ -19,7 +19,7 @@
 //
 // Part 2, Generic, section 2.1.4 (Table 1) defines the primitive datatypes.
 // The package has one type for each primitive and each length that the
-// datatypes use:
+// datatypes and the messages (Part 2, section 1) use:
 //
 //   - string[0..n]: [String3] to [String32768], one type per length, for
 //     example [String20] for string[0..20]. Valid UTF-8, at most n
