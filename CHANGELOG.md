@@ -17,14 +17,6 @@ links the pull request.
 
 ## [Unreleased]
 
-### Features
-
-- `IdentifierString32`, `String200`, `String512`, `String10000`,
-  `String11000`, `String17000` and `String18000`: the primitive string
-  lengths that the messages of Part 2, section 1, use and the datatypes do
-  not (Part 2, Generic, section 2.1.4)
-  ([#19](https://github.com/aasanchez/ocpp21types/pull/19)).
-
 ## [1.0.0] - 2026-12-19
 
 The first stable release. It holds the primitive datatypes, all 121
@@ -35,6 +27,11 @@ check every constructor that reads text or a number.
 
 ### Features
 
+- `IdentifierString32`, `String200`, `String512`, `String10000`,
+  `String11000`, `String17000` and `String18000`: the primitive string
+  lengths that the messages of Part 2, section 1, use and the datatypes do
+  not (Part 2, Generic, section 2.1.4)
+  ([#19](https://github.com/aasanchez/ocpp21types/pull/19)).
 - Monitoring, firmware, log, display message and battery datatypes of
   Part 2, Datatypes: `BatteryDataType` (2.8, new in 2.1),
   `ClearMonitoringResultType` (2.23), `EventDataType` (2.43, new
