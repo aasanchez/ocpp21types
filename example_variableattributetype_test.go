@@ -3,7 +3,7 @@ package ocpp21types_test
 import (
 	"fmt"
 
-	types "github.com/aasanchez/ocpp21types"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // ExampleNewVariableAttributeType shows the rule of section 2.116: value

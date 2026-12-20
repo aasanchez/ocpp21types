@@ -6,7 +6,7 @@ import (
 	"regexp"
 	"testing"
 
-	types "github.com/aasanchez/ocpp21types"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // decimalNotation is the decimal notation that NewDecimal accepts: an

@@ -3,7 +3,7 @@ package ocpp21types_test
 import (
 	"fmt"
 
-	types "github.com/aasanchez/ocpp21types"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // ExampleNewRationalNumberType builds the number 25.00. A RationalNumberType

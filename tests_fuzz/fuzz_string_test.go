@@ -7,7 +7,7 @@ import (
 	"testing"
 	"unicode/utf8"
 
-	types "github.com/aasanchez/ocpp21types"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // The maximum lengths of the string types (Part 2, Generic, section 2.1.4,
