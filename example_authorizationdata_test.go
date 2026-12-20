@@ -4,7 +4,7 @@ import (
 	"errors"
 	"fmt"
 
-	types "github.com/aasanchez/ocpp21types"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // ExampleNewAuthorizationData shows that the error of a nested class names
