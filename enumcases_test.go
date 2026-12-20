@@ -1,3 +1,5 @@
+//go:build !functional && !integration
+
 package ocpp21types
 
 // generatedEnumCases returns one case for each enumeration of Part 2,
