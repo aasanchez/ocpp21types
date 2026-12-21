@@ -1,3 +1,5 @@
+//go:build !unit && !integration
+
 package ocpp21types
 
 import (
@@ -8,6 +10,19 @@ import (
 	"regexp"
 	"strings"
 	"testing"
+)
+
+// Indexes and lengths for the functional tests. The unit tests have their
+// own (astFirst, astNone, astOne): a helper is declared once per level.
+const (
+	// astNone is the length of an empty list.
+	astNone = 0
+	// astFirst is the index of the first element.
+	astFirst = 0
+	// astOne is a length or index of one.
+	astOne = 1
+	// astSecond is the index of the second element.
+	astSecond = 1
 )
 
 // specLine is the line that the godoc of every exported type must hold.
@@ -213,8 +228,8 @@ func TestGodoc_EnumerationValuesQuoteSpec(t *testing.T) {
 // isEnumerationValue reports whether valueSpec declares an enumeration
 // value: a typed constant whose value is a string literal.
 func isEnumerationValue(valueSpec *ast.ValueSpec) bool {
-	return valueSpec.Type != nil && len(valueSpec.Values) != noItems &&
-		isStringLiteral(valueSpec.Values[firstIndex])
+	return valueSpec.Type != nil && len(valueSpec.Values) != astNone &&
+		isStringLiteral(valueSpec.Values[astFirst])
 }
 
 // checkEnumerationDoc fails the test unless the godoc of each name of
@@ -260,11 +275,11 @@ var errorsLead = regexp.MustCompile(
 // returnsError reports whether the last result of funcDecl is of type error.
 func returnsError(funcDecl *ast.FuncDecl) bool {
 	results := funcDecl.Type.Results
-	if results == nil || len(results.List) == noItems {
+	if results == nil || len(results.List) == astNone {
 		return false
 	}
 
-	last := results.List[len(results.List)-oneItem]
+	last := results.List[len(results.List)-astOne]
 	ident, ok := last.Type.(*ast.Ident)
 
 	return ok && ident.Name == "error"
@@ -298,7 +313,7 @@ func checkErrorList(t *testing.T, name, doc string) {
 		return
 	}
 
-	start, end := location[firstIndex], location[secondIndex]
+	start, end := location[astFirst], location[astSecond]
 	if !strings.Contains(doc[end:], "\n  - ") {
 		t.Errorf("%s: godoc lists no rule after %q", name, doc[start:end])
 	}
@@ -321,7 +336,7 @@ func classNames(files []*ast.File) map[string]bool {
 
 // receiverName returns the type name of the receiver of funcDecl.
 func receiverName(funcDecl *ast.FuncDecl) string {
-	ident, ok := funcDecl.Recv.List[firstIndex].Type.(*ast.Ident)
+	ident, ok := funcDecl.Recv.List[astFirst].Type.(*ast.Ident)
 	if !ok {
 		return ""
 	}
@@ -367,7 +382,7 @@ func checkAccessorDoc(t *testing.T, funcDecl *ast.FuncDecl) {
 	method := receiverName(funcDecl) + "." + name
 	// A spec name such as maxChargePower_L2 drops its underscore in Go.
 	field := phaseSuffix.ReplaceAllString(
-		strings.ToLower(name[:oneItem])+name[oneItem:], "_?$1",
+		strings.ToLower(name[:astOne])+name[astOne:], "_?$1",
 	)
 	doc := oneLine(funcDecl.Doc.Text())
 	lead := regexp.MustCompile(
@@ -383,7 +398,7 @@ func checkAccessorDoc(t *testing.T, funcDecl *ast.FuncDecl) {
 		return
 	}
 
-	result := funcDecl.Type.Results.List[firstIndex].Type
+	result := funcDecl.Type.Results.List[astFirst].Type
 	_, isPointer := result.(*ast.StarExpr)
 	_, isSlice := result.(*ast.ArrayType)
 

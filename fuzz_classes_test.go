@@ -1,6 +1,6 @@
-//go:build fuzz
+//go:build !functional && !integration
 
-package testsfuzz
+package ocpp21types_test
 
 import (
 	"strings"
